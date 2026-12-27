@@ -1,1 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>علوم تجربی پایه نهم | درسنامه جامع و تعاملی</title>
+  <meta name="description" content="درسنامه و نکته‌برداری تعاملی علوم تجربی پایه نهم — دبیر: احمدرضا دهقان، تهیه‌کننده: امیررضا نصیریان">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Vazirmatn', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; background: #0b0d12; color: #f8fafc; }
+    .tab-btn.active { background: #ffffff; color: #0b0d12; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="border-b border-white/10 bg-black/75 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl md:text-2xl font-extrabold text-white">علوم تجربی پایه نهم</h1>
+        <p class="text-xs md:text-sm text-slate-300">دبیر: احمدرضا دهقان | تهیه‌کننده سایت: امیررضا نصیریان</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="prevBtn" type="button" class="px-3 py-1.5 rounded-lg border border-white/20 text-sm hover:bg-white/10">فصل قبل</button>
+        <span id="pageIndicator" class="text-xs px-2.5 py-1 rounded bg-white/10">فصل ۱ از ۱۵</span>
+        <button id="nextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-sm hover:bg-slate-200">فصل بعد</button>
+      </div>
+    </div>
+    <nav id="chapterTabs" class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto"></nav>
+  </header>
 
+  <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-1">
+    <section id="chapterContent" class="rounded-2xl border border-white/10 bg-slate-900/70 p-6 md:p-8 space-y-6 shadow-2xl"></section>
+  </main>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-400">
+    علوم تجربی پایه نهم — دبیر: احمدرضا دهقان | تهیه‌کننده: امیررضا نصیریان
+  </footer>
+
+  <script>
+    const chapters = [
+      { num: 1, title: "مواد و نقش آن‌ها در زندگی", group: "شیمی", color: "border-indigo-400/50", points: ["مواد خالص شامل عنصر و ترکیب هستند و مخلوط‌ها از دو یا چند ماده تشکیل می‌شوند.", "فلزها رسانای خوب جریان و گرما هستند؛ مس با مقاومت در برابر خوردگی کاربرد گسترده دارد.", "واکنش‌پذیری فلزها متفاوت است و بسپارها درشت‌مولکول‌هایی از زنجیرهای بلندند (طبیعی مثل سلولز و پشم، مصنوعی مثل پلاستیک)."] },
+      { num: 2, title: "رفتار اتم‌ها با یکدیگر", group: "شیمی", color: "border-indigo-400/50", points: ["در ترکیب یونی دادوستد الکترون رخ می‌دهد و محلول آن‌ها رسانای جریان است.", "در پیوند اشتراکی اتم‌ها الکترون به اشتراک می‌گذارند.", "در واکنش‌های شیمیایی قانون پایستگی جرم برقرار است."] },
+      { num: 3, title: "به دنبال محیطی بهتر برای زندگی", group: "شیمی", color: "border-indigo-400/50", points: ["سوخت‌های فسیلی (نفت خام، گاز طبیعی و زغال سنگ) دارای کربن‌اند و سوزاندن آن‌ها CO2 را افزایش می‌دهد.", "نفت خام مخلوطی از هیدروکربن‌هاست و در برج تقطیر بر اساس تفاوت نقطه جوش جدا می‌شود.", "کربن در هیدروکربن‌ها نیروی ربایش و نقطه جوش بیشتر و جاری شدن سخت‌تر می‌شود."] },
+      { num: 4, title: "حرکت چیست؟", group: "فیزیک", color: "border-amber-400/50", points: ["مسافت طول کل مسیر است اما جابه‌جایی بردار مبدأ به مقصد است.", "تندی متوسط = مسافت / زمان و سرعت متوسط = بردار جابه‌جایی / زمان.", "شتاب متوسط = تغییر سرعت / مدت زمان تغییر سرعت؛ یکای آن m/s^2 است."] },
+      { num: 5, title: "نیرو", group: "فیزیک", color: "border-amber-400/50", points: ["قانون اول نیوتون: در نبود برآیند نیروی خارجی، جسم ساکن یا در حرکت یکنواخت باقی می‌ماند.", "قانون دوم نیوتون: a = F / m و وزن W = m * g.", "قانون سوم نیوتون: کنش و واکنش هم‌اندازه و در خلاف جهت‌اند و به دو جسم وارد می‌شوند."] },
+      { num: 6, title: "زمین‌ساخت ورقه‌ای", group: "زمین‌شناسی", color: "border-emerald-400/50", points: ["ورقه‌های سنگ‌کره روی سست‌کره حرکت می‌کنند؛ عامل آن جریان‌های همرفتی است.", "انواع حرکت ورقه‌ها: دورشونده، نزدیک‌شونده و امتدادلغز.", "برخورد ورقه عربستان و ایران به تشکیل زاگرس و زمین‌لرزه منجر شده است."] },
+      { num: 7, title: "آثاری از گذشته زمین", group: "زمین‌شناسی", color: "border-emerald-400/50", points: ["بیشتر فسیل‌ها در سنگ‌های رسوبی و محیط‌های دریایی تشکیل می‌شوند.", "در چینه‌شناسی، لایه‌های پایین‌تر قدیمی‌تر از لایه‌های بالاترند.", "فسیل‌های راهنما برای تعیین سن نسبی لایه‌ها به کار می‌روند."] },
+      { num: 8, title: "فشار و آثار آن", group: "فیزیک", color: "border-amber-400/50", points: ["فشار P = F / A با یکای پاسکال (Pa) است و اصل پاسکال اساس کار ترمز هیدرولیکی است.", "با افزایش ارتفاع، فشار هوا کاهش می‌یابد."] },
+      { num: 9, title: "ماشین‌ها", group: "فیزیک", color: "border-amber-400/50", points: ["گشتاور نیرو = نیرو × فاصله تا محور؛ ماشین‌های ساده کار را آسان می‌کنند.", "اهرم، قرقره، سطح شیبدار و چرخ‌دنده از ماشین‌های ساده هستند."] },
+      { num: 10, title: "نگاهی به فضا", group: "نجوم", color: "border-emerald-400/50", points: ["منظومه شمسی بخشی از کهکشان راه شیری است و فاصله‌ها با سال نوری سنجیده می‌شوند.", "سیاره‌ها به دو دسته سنگی (درونی) و گازی (بیرونی) تقسیم می‌شوند."] },
+      { num: 11, title: "گوناگونی جانداران", group: "زیست‌شناسی", color: "border-rose-400/50", points: ["کلید شناسایی دوراهی و نام‌گذاری دوتایی برای دسته‌بندی جانداران استفاده می‌شود.", "آغازیان و قارچ‌ها یوکاریوت‌اند و ویروس‌ها ساختار یاخته‌ای ندارند."] },
+      { num: 12, title: "دنیای گیاهان", group: "زیست‌شناسی", color: "border-rose-400/50", points: ["آوندهای چوبی شیره خام و آوندهای آبکشی شیره پرورده را منتقل می‌کنند.", "خروج بخار آب از روزنه‌ها به ایجاد نیروی مکشی کمک می‌کند."] },
+      { num: 13, title: "جانوران بی‌مهره", group: "زیست‌شناسی", color: "border-rose-400/50", points: ["بی‌مهرگان فاقد ستون مهره‌اند و بخش بزرگی از تنوع جانوری را تشکیل می‌دهند."] },
+      { num: 14, title: "جانوران مهره‌دار", group: "زیست‌شناسی", color: "border-rose-400/50", points: ["مهره‌داران دارای ستون مهره و اسکلت داخلی هستند.", "ماهی‌ها، دوزیستان، خزندگان، پرندگان و پستانداران دسته‌بندی می‌شوند."] },
+      { num: 15, title: "با هم زیستن", group: "زیست‌شناسی", color: "border-rose-400/50", points: ["جانداران در اکوسیستم‌ها با هم و با محیط برهم‌کنش دارند."] }
+    ];
+
+    let currentIndex = 0;
+    const tabsEl = document.getElementById("chapterTabs");
+    const contentEl = document.getElementById("chapterContent");
+    const indicatorEl = document.getElementById("pageIndicator");
+
+    function render() {
+      tabsEl.innerHTML = "";
+      chapters.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn shrink-0 px-3 py-1.5 rounded-lg text-xs border border-white/15 " + (idx === currentIndex ? "active" : "text-slate-200 hover:bg-white/10");
+        btn.textContent = "فصل " + ch.num;
+        btn.addEventListener("click", () => { currentIndex = idx; render(); });
+        tabsEl.appendChild(btn);
+      });
+
+      const ch = chapters[currentIndex];
+      indicatorEl.textContent = "فصل " + ch.num + " از " + chapters.length;
+      contentEl.className = "rounded-2xl border " + ch.color + " bg-slate-900/70 p-6 md:p-8 space-y-6 shadow-2xl";
+
+      const listItems = ch.points.map(p => "<li>" + p + "</li>").join("");
+      contentEl.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">' +
+          '<div>' +
+            '<span class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-slate-200">' + ch.group + '</span>' +
+            '<h2 class="text-2xl font-bold text-white mt-2">فصل ' + ch.num + ': ' + ch.title + '</h2>' +
+          '</div>' +
+        '</div>' +
+        '<ul class="space-y-3 text-slate-100 leading-8 list-disc pr-5">' + listItems + '</ul>';
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + chapters.length) % chapters.length;
+      render();
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % chapters.length;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
