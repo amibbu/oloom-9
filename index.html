@@ -1,1 +1,1505 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علوم تجربی پایه نهم | درسنامه جامع و تعاملی</title>
+    <!-- فونت فارسی Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0f172a',
+                        slateDark: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-panel-active {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .formula {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        /* اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0f172a; }
 
+        /* تنظیمات آکاردئون پرسش و پاسخ */
+        .quiz-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
+            opacity: 0;
+        }
+        .quiz-item.open .quiz-answer {
+            max-height: 600px;
+            opacity: 1;
+            padding-top: 0.75rem;
+            padding-bottom: 1rem;
+        }
+        .quiz-item.open .quiz-chevron {
+            transform: rotate(180deg);
+        }
+        .quiz-chevron {
+            transition: transform 0.3s ease;
+        }
+
+        /* استایل چاپ */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+            .quiz-answer { max-height: none !important; opacity: 1 !important; display: block !important; padding: 0.75rem 0 !important; }
+            .print-break-inside-avoid { break-inside: avoid; }
+            main { width: 100% !important; max-width: 100% !important; padding: 0 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+
+    <!-- هدر فوقانی مدرن و رنگی -->
+    <header class="bg-obsidian/95 backdrop-blur-md text-white border-b border-slate-800 sticky top-0 z-40 shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- لوگو و عنوان -->
+                <div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('home')">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-amber-500 p-[2px] shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-[14px] bg-obsidian flex items-center justify-center font-black text-xl text-white">
+                            ۹
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-l from-white to-slate-300 bg-clip-text text-transparent">علوم تجربی پایه نهم</h1>
+                        <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-300 mt-0.5">
+                            <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-400/20">دبیر: احمدرضا دهقان</span>
+                            <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/20">تهیه‌کننده: امیررضا نصیریان</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نوار جستجو و دکمه‌ها -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="relative hidden md:block w-64 lg:w-80">
+                        <input
+                            type="text"
+                            id="searchInputDesktop"
+                            placeholder="جستجو در ۱۵ فصل، فرمول و نکات..."
+                            oninput="handleSearch(this.value)"
+                            class="w-full bg-slate-800/90 text-white placeholder-slate-400 text-xs sm:text-sm pr-10 pl-8 py-2.5 rounded-xl border border-slate-700 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 focus:outline-none transition-all"
+                        >
+                        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+                        </svg>
+                        <button id="clearSearchBtnDesktop" onclick="clearSearch()" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">✕</button>
+                    </div>
+
+                    <button onclick="toggleMobileSearch()" class="md:hidden p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:text-white" title="جستجو">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="window.print()" class="flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 hover:bg-indigo-600 hover:border-indigo-500 text-xs font-bold transition-all shadow-sm" title="چاپ درسنامه">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span class="hidden sm:inline">پرینت</span>
+                    </button>
+
+                    <button onclick="toggleMobileDrawer()" class="lg:hidden flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-blue-600 text-white text-xs font-bold shadow-md">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <span>فصول</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- جستجوی موبایل -->
+            <div id="mobileSearchContainer" class="hidden md:hidden pb-4">
+                <div class="relative">
+                    <input
+                        type="text"
+                        id="searchInputMobile"
+                        placeholder="جستجو در کل کتاب علوم نهم..."
+                        oninput="handleSearch(this.value)"
+                        class="w-full bg-slate-800 text-white placeholder-slate-400 text-sm pr-10 pl-8 py-2.5 rounded-xl border border-slate-700 focus:border-indigo-400 focus:outline-none"
+                    >
+                    <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+                    </svg>
+                    <button id="clearSearchBtnMobile" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">✕</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- نوار افقی دسترسی سریع به فصول در موبایل و تبلت -->
+    <div id="mobileHorizontalStrip" class="lg:hidden bg-white border-b border-slate-200 px-3 py-2.5 overflow-x-auto flex items-center gap-2 no-print shadow-sm"></div>
+
+    <!-- منوی کشویی فصول در موبایل -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 hidden no-print">
+        <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" onclick="toggleMobileDrawer()"></div>
+        <aside class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white shadow-2xl flex flex-col">
+            <div class="p-5 bg-obsidian text-white flex items-center justify-between">
+                <div>
+                    <div class="text-sm font-bold">فهرست ۱۵ فصل کتاب</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">با رنگ‌بندی تخصصی شاخه‌های علوم</div>
+                </div>
+                <button onclick="toggleMobileDrawer()" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+            </div>
+            <nav id="mobileNavList" class="flex-1 overflow-y-auto p-3 space-y-1"></nav>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 text-xs text-slate-600 space-y-1">
+                <div><span class="font-bold text-slate-900">دبیر:</span> استاد احمدرضا دهقان</div>
+                <div><span class="font-bold text-slate-900">تهیه‌کننده:</span> امیررضا نصیریان</div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- بدنه اصلی سایت -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col lg:flex-row gap-7">
+
+        <!-- منوی کناری دسکتاپ -->
+        <aside class="hidden lg:block w-80 shrink-0 no-print">
+            <div class="sticky top-28 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="px-5 py-4 bg-gradient-to-l from-obsidian to-slate-800 text-white flex items-center justify-between">
+                    <span class="text-sm font-bold">فهرست تعاملی فصول</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-slate-100">۱۵ فصل</span>
+                </div>
+                <!-- راهنمای رنگ‌ها -->
+                <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex flex-wrap gap-2 text-[10px] font-bold">
+                    <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">شیمی</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">فیزیک</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">زمین/نجوم</span>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">زیست</span>
+                </div>
+                <nav id="desktopNavList" class="max-h-[calc(100vh-17rem)] overflow-y-auto p-2.5 space-y-1"></nav>
+                <div class="p-4 border-t border-slate-100 bg-slate-50 text-xs text-slate-600 space-y-1">
+                    <div class="flex items-center justify-between"><span class="text-slate-400">دبیر مربوطه:</span><span class="font-bold text-slate-900">احمدرضا دهقان</span></div>
+                    <div class="flex items-center justify-between"><span class="text-slate-400">تهیه‌کننده:</span><span class="font-bold text-slate-900">امیررضا نصیریان</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- محفظه محتوای اصلی -->
+        <main class="flex-1 min-w-0">
+            <!-- نتایج جستجو -->
+            <section id="searchResultsSection" class="hidden tab-panel-active">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600">جستجوی هوشمند در ۱۵ فصل</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-obsidian mt-1">نتایج برای: «<span id="searchQueryDisplay"></span>»</h2>
+                    </div>
+                    <button onclick="clearSearch()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-indigo-600 transition-colors">
+                        بازگشت به درسنامه
+                    </button>
+                </div>
+                <div id="searchResultsContainer" class="space-y-3"></div>
+            </section>
+
+            <!-- محفظه نمایش صفحه نخست یا هر فصل -->
+            <section id="contentArea" class="tab-panel-active"></section>
+        </main>
+    </div>
+
+    <!-- فوتر مدرن -->
+    <footer class="bg-obsidian text-white border-t border-slate-800 mt-14 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-800 pb-8">
+                <div class="text-center md:text-right">
+                    <h3 class="text-lg font-extrabold">علوم تجربی پایه نهم — درسنامه کامل، تعاملی و امتحانی</h3>
+                    <p class="text-xs text-slate-400 mt-1.5">شامل درسنامه تشریحی، فرمول‌ها، مثال‌های حل‌شده عددی و خودآزمایی برای هر ۱۵ فصل کتاب درسی</p>
+                </div>
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-indigo-500 to-blue-600 text-white text-xs font-bold hover:opacity-90 transition-opacity shadow-md flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    دریافت نسخه چاپی
+                </button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 text-xs text-slate-400">
+                <div>دبیر مربوطه: <span class="text-white font-bold">استاد احمدرضا دهقان</span></div>
+                <div>تهیه‌کننده وب‌سایت: <span class="text-white font-bold">امیررضا نصیریان</span></div>
+                <div>© ۱۴۰۵ — تمامی حقوق آموزشی محفوظ است</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* =====================================================================
+           تنظیمات رنگ‌بندی و تم اختصاصی هر شاخه علمی
+           ===================================================================== */
+        const domainThemes = {
+            home: {
+                label: 'خانه',
+                badge: 'bg-slate-800 text-white',
+                activeNav: 'bg-obsidian text-white shadow-md',
+                heroGrad: 'from-obsidian via-slate-900 to-indigo-950',
+                accentText: 'text-indigo-600',
+                border: 'border-slate-200'
+            },
+            chemistry: {
+                label: 'شیمی',
+                badge: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+                activeNav: 'bg-gradient-to-l from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-500/20',
+                heroGrad: 'from-indigo-700 via-blue-700 to-slate-900',
+                accentText: 'text-indigo-700',
+                accentBg: 'bg-indigo-50 border-indigo-200',
+                accentBar: 'bg-indigo-600',
+                iconBg: 'bg-indigo-100 text-indigo-700',
+                btnGrad: 'from-indigo-600 to-blue-600'
+            },
+            physics: {
+                label: 'فیزیک',
+                badge: 'bg-amber-100 text-amber-800 border-amber-200',
+                activeNav: 'bg-gradient-to-l from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/20',
+                heroGrad: 'from-amber-600 via-orange-600 to-slate-900',
+                accentText: 'text-amber-700',
+                accentBg: 'bg-amber-50 border-amber-200',
+                accentBar: 'bg-amber-500',
+                iconBg: 'bg-amber-100 text-amber-700',
+                btnGrad: 'from-amber-500 to-orange-600'
+            },
+            earth: {
+                label: 'زمین‌شناسی و نجوم',
+                badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                activeNav: 'bg-gradient-to-l from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-500/20',
+                heroGrad: 'from-emerald-700 via-teal-700 to-slate-900',
+                accentText: 'text-emerald-700',
+                accentBg: 'bg-emerald-50 border-emerald-200',
+                accentBar: 'bg-emerald-600',
+                iconBg: 'bg-emerald-100 text-emerald-700',
+                btnGrad: 'from-emerald-600 to-teal-600'
+            },
+            biology: {
+                label: 'زیست‌شناسی',
+                badge: 'bg-rose-100 text-rose-800 border-rose-200',
+                activeNav: 'bg-gradient-to-l from-rose-600 to-pink-600 text-white shadow-md shadow-rose-500/20',
+                heroGrad: 'from-rose-700 via-pink-700 to-slate-900',
+                accentText: 'text-rose-700',
+                accentBg: 'bg-rose-50 border-rose-200',
+                accentBar: 'bg-rose-600',
+                iconBg: 'bg-rose-100 text-rose-700',
+                btnGrad: 'from-rose-600 to-pink-600'
+            }
+        };
+
+        /* =====================================================================
+           پایگاه داده کامل و مفصل ۱۵ فصل کتاب علوم تجربی پایه نهم
+           ===================================================================== */
+        const chaptersData = [
+            {
+                id: 'home',
+                number: '۰۰',
+                icon: '🏠',
+                domain: 'home',
+                shortTitle: 'صفحه نخست',
+                title: 'صفحه نخست',
+                isHome: true
+            },
+            /* ---------------------- فصل ۱: شیمی ---------------------- */
+            {
+                id: 'ch1', number: '۰۱', icon: '⚗️', domain: 'chemistry',
+                shortTitle: 'مواد و نقش آنها در زندگی',
+                title: 'فصل ۱: مواد و نقش آنها در زندگی',
+                subtitle: 'فلزها و نافلزها، سری واکنش‌پذیری، جدول تناوبی عناصر ۱ تا ۱۸، بسپارها و بازگردانی پلاستیک‌ها',
+                intro: 'در این فصل با عناصر مهم سازنده مواد پیرامون خود، تفاوت‌های بنیادی فلزها و نافلزها، روش طبقه‌بندی عناصر بر اساس آرایش الکترونی و دنیای گسترده درشت‌مولکول‌ها (بسپارهای طبیعی و مصنوعی) آشنا می‌شویم.',
+                objectives: ['شناخت ویژگی‌ها و کاربردهای مس، آهن، آلومینیوم و طلا', 'مقایسه واکنش‌پذیری فلزها با اکسیژن و محلول کات کبود', 'آشنایی با کاربرد نافلزات (اکسیژن، گوگرد، نیتروژن، کلر و فلوئور)', 'درک الگوی طبقه‌بندی عناصر ۱ تا ۱۸ و تفکیک کدهای بازیافت پلاستیک'],
+                sections: [
+                    {
+                        tag: 'بخش اول: فلزها',
+                        title: 'ویژگی‌های عمومی فلزها و نقش کلیدی مس (Cu)',
+                        content: 'فلزها عنصرهایی هستند که معمولاً سطحی براق دارند، رسانای خوب گرما و جریان الکتریکی هستند و قابلیت مفتول شدن (تبدیل به سیم) و ورقه‌ای شدن (چکش‌خواری) دارند. از مهم‌ترین فلزها در صنعت می‌توان به <strong>آهن (Fe)</strong> در ساخت پل و ساختمان، <strong>آلومینیوم (Al)</strong> در هواپیماسازی و ظروف سبک، <strong>طلا (Au)</strong> در زیورآلات و اتصالات دقیق الکترونیکی و <strong>مس (Cu)</strong> در صنعت برق اشاره کرد.',
+                        bullets: [
+                            '<strong>چرا مس بهترین انتخاب برای سیم‌کشی برق است؟</strong> به دلیل رسانایی الکتریکی بسیار بالا، مقاومت عالی در برابر خوردگی و زنگ‌زدن و قابلیت مفتول شدن آسان.',
+                            'بزرگ‌ترین معدن مس ایران در <strong>سرچشمه استان کرمان</strong> قرار دارد.',
+                            'آلیاژها از ترکیب دو یا چند فلز (یا فلز با نافلز) ساخته می‌شوند؛ مانند <strong>فولاد</strong> (آهن + کربن) که استحکام بسیار بیشتری نسبت به آهن خالص دارد.'
+                        ],
+                        goldenTip: 'برای ساخت ظروف پخت‌وپز از فلزاتی استفاده می‌شود که علاوه بر رسانایی گرمایی بالا، با مواد غذایی واکنش ندهند و زنگ نزنند.'
+                    },
+                    {
+                        tag: 'آزمایش و مقایسه',
+                        title: 'واکنش‌پذیری فلزها با اکسیژن و محلول کات کبود',
+                        content: 'فلزهای مختلف تمایل متفاوتی برای ترکیب شدن با اکسیژن هوا یا جایگزینی در محلول‌های شیمیایی دارند. در آزمایش واکنش تیغه‌های فلزی با محلول آبی‌رنگ <strong>کات کبود (مس سولفات، CuSO₄)</strong>، فلزی که واکنش‌پذیری بیشتری از مس داشته باشد جای مس را می‌گیرد و رنگ آبی محلول کم‌رنگ می‌شود.',
+                        formula: 'Mg > Zn > Fe > Cu > Au',
+                        bullets: [
+                            '<strong>منیزیم (Mg):</strong> با سرعت و نور سفید خیره‌کننده در اکسیژن می‌سوزد و در محلول کات کبود سریع‌تر از همه تغییر ایجاد می‌کند.',
+                            '<strong>روی (Zn):</strong> واکنش‌پذیری متوسط رو به بالا دارد و برای گالوانیزه کردن (محافظت از) آهن استفاده می‌شود.',
+                            '<strong>آهن (Fe):</strong> در برابر رطوبت و اکسیژن به آرامی زنگ می‌زند (تشکیل اکسید آهن).',
+                            '<strong>طلا (Au):</strong> در اکسیژن نمی‌سوزد و واکنش‌پذیری آن بسیار ناچیز است؛ به همین دلیل همواره براق و سالم باقی می‌ماند.'
+                        ]
+                    },
+                    {
+                        tag: 'بخش دوم: نافلزها',
+                        title: 'نافلزهای مهم و کاربردهای صنعتی و زیستی آن‌ها',
+                        content: 'نافلزها معمولاً شکننده هستند، سطح براق ندارند و رسانای ضعیف گرما و الکتریسیته هستند (به جز کربن در شکل گرافیت). برخی نافلزها نقشی حیاتی در صنعت، کشاورزی و سلامت انسان دارند.',
+                        table: {
+                            headers: ['نام نافلز / ترکیب', 'فرمول / رنگ', 'کاربردها و نکات کلیدی امتحانی'],
+                            rows: [
+                                ['اکسیژن و اوزون', '<span class="formula">O₂ / O₃</span>', '<strong>اوزون</strong> در لایه‌های بالای هواکره مانند چتری زمین را از پرتوهای مرگبار فرابنفش خورشید محافظت می‌کند.'],
+                                ['گوگرد', '<span class="formula">S / H₂SO₄</span>', 'جامد زردرنگ یافت‌شده در دهانه آتشفشان‌ها. مهم‌ترین مشتق آن <strong>سولفوریک اسید (H₂SO₄)</strong> در تهیه کود شیمیایی، رنگ، پلاستیک، خودروسازی، چرم‌سازی و شوینده‌ها کاربرد دارد.'],
+                                ['نیتروژن', '<span class="formula">N₂ / NH₃</span>', 'گاز بی‌رنگ و عمده‌ترین گاز هوا (۷۸٪). برای تولید <strong>آمونیاک (NH₃)</strong>، کود شیمیایی، یخ‌سازی و مواد منفجره به کار می‌رود.'],
+                                ['کلر و فلوئور', '<span class="formula">Cl / F</span>', '<strong>فلوئور</strong> از پوسیدگی دندان جلوگیری می‌کند (موجود در خمیردندان). <strong>کلر</strong> برای ضدعفونی کردن آب، تهیه آفت‌کش و میکروب‌کش استفاده می‌شود.'],
+                                ['کربن و فسفر', '<span class="formula">C / P</span>', 'کربن عنصر اصلی ترکیبات آلی و بدن موجودات زنده است. فسفر در ساخت چوب کبریت و کودهای کشاورزی نقش مهمی دارد.']
+                            ]
+                        }
+                    },
+                    {
+                        tag: 'جدول تناوبی',
+                        title: 'الگوی طبقه‌بندی عنصرها (عدد اتمی ۱ تا ۱۸)',
+                        content: 'دانشمندان عنصرها را بر اساس <strong>تعداد الکترون‌های موجود در آخرین مدار اتم (مدار ظرفیت)</strong> در ستون‌های جدول تناوبی قرار داده‌اند. عنصرهایی که در یک ستون قرار دارند، ویژگی‌های شیمیایی بسیار مشابهی دارند.',
+                        bullets: [
+                            'در محدوده عدد اتمی <strong>۱ تا ۱۸</strong>، عناصر در <strong>۸ ستون (گروه)</strong> دسته‌بندی می‌شوند.',
+                            'برای مثال، <strong>فلوئور (عدد اتمی ۹)</strong> و <strong>کلر (عدد اتمی ۱۷)</strong> هر دو در مدار آخر خود <strong>۷ الکترون</strong> دارند و هر دو در ستون ۱۷ (نافلزهای بسیار واکنش‌پذیر) جای می‌گیرند.',
+                            '<strong>لیتیوم (۳)</strong> و <strong>سدیم (۱۱)</strong> هر دو در مدار آخر خود <strong>۱ الکترون</strong> دارند و ویژگی‌های فلزی مشابهی نشان می‌دهند.'
+                        ]
+                    },
+                    {
+                        tag: 'درشت‌مولکول‌ها',
+                        title: 'بسپارها (پلیمرها) و کدهای بازیافت پلاستیک',
+                        content: 'بسپارها مولکول‌های بسیار درشتی هستند که از به هم پیوستن تعداد بسیار زیادی واحدهای کوچک‌تر (تک‌پارها / مونومرها) به وجود می‌آیند.',
+                        bullets: [
+                            '<strong>بسپارهای طبیعی:</strong> سلولز (در چوب و پنبه)، نشاسته (در سیب‌زمینی و گندم)، پروتئین (گوشت، پشم، ابریشم).',
+                            '<strong>بسپارهای مصنوعی:</strong> انواع پلاستیک‌ها که از مشتقات نفت خام ساخته می‌شوند؛ سبک، ارزان و مقاوم‌اند اما در طبیعت تجزیه نمی‌شوند.',
+                            '<strong>کدهای بازگردانی پلاستیک:</strong> روی ظروف پلاستیکی علامت مثلثی شکل همراه با عددی بین ۱ تا ۷ درج می‌شود تا هنگام تفکیک و بازیافت مشخص شود (مانند <strong>PET</strong> برای بطری آب و <strong>PS / پلی‌استیرن</strong> برای ظروف یک‌بارمصرف).'
+                        ],
+                        goldenTip: 'به یاد داشته باشید که اگر چه پلاستیک‌ها به دلیل دوام بالا مفید هستند، اما ماندگاری طولانی آن‌ها در طبیعت تهدیدی جدی برای خاک و آب‌های زیرزمینی است.'
+                    }
+                ],
+                quizzes: [
+                    { q: 'چرا از فلز مس برای ساخت سیم‌های انتقال برق استفاده می‌شود و نه از آهن؟', a: 'مس رسانایی الکتریکی بسیار بالاتری نسبت به آهن دارد، در برابر خوردگی و زنگ‌زدن مقاوم‌تر است و قابلیت مفتول شدن بهتری دارد.' },
+                    { q: 'در آزمایش واکنش منیزیم، روی، آهن و مس با محلول کات کبود، کدام فلز هیچ واکنشی نشان نمی‌دهد؟', a: 'فلز مس؛ زیرا در محلول کات کبود (مس سولفات) یون مس وجود دارد و یک فلز نمی‌تواند جایگزین خودش شود. همچنین طلا نیز به دلیل واکنش‌پذیری کمتر از مس واکنش نمی‌دهد.' },
+                    { q: 'تفاوت اصلی بسپارهای طبیعی و مصنوعی در چیست؟ برای هر کدام دو مثال بزنید.', a: 'بسپارهای طبیعی در بدن جانداران یا گیاهان ساخته می‌شوند (مثل سلولز، نشاسته، پشم و ابریشم)، ولی بسپارهای مصنوعی توسط انسان و از نفت خام تولید می‌شوند (مثل پلی‌اتن و پلاستیک‌ها).' }
+                ]
+            },
+
+            /* ---------------------- فصل ۲: شیمی ---------------------- */
+            {
+                id: 'ch2', number: '۰۲', icon: '⚛️', domain: 'chemistry',
+                shortTitle: 'رفتار اتم‌ها با یکدیگر',
+                title: 'فصل ۲: رفتار اتم‌ها با یکدیگر',
+                subtitle: 'ترکیب‌های یونی و مولکولی، دادوستد و اشتراک الکترون، قانون پایستگی جرم و یون‌های ضروری بدن',
+                intro: 'اتم‌ها به ندرت به تنهایی در طبیعت وجود دارند؛ آن‌ها برای رسیدن به پایداری با یکدیگر پیوند شیمیایی برقرار می‌کنند. در این فصل دو نوع پیوند اصلی (یونی و اشتراکی) و رفتار محلول‌های آن‌ها را بررسی می‌کنیم.',
+                objectives: ['تشخیص تفاوت رسانایی الکتریکی محلول‌های یونی و مولکولی', 'درک تشکیل کاتیون و آنیون در پیوند یونی', 'بیان قانون پایستگی جرم در واکنش‌های شیمیایی', 'آشنایی با پیوند اشتراکی در مولکول‌های آب، متان، اکسیژن و کربن دی‌اکسید'],
+                sections: [
+                    {
+                        tag: 'ذره‌های سازنده مواد',
+                        title: 'تفاوت ترکیب‌های یونی و مولکولی در رسانایی الکتریکی',
+                        content: 'مواد خالص از ذره‌های سازنده متفاوتی تشکیل شده‌اند. برخی از آن‌ها در آب به صورت <strong>یون (ذرات باردار)</strong> و برخی به صورت <strong>مولکول (ذرات خنثی)</strong> حل می‌شوند. در آزمایش رسانایی الکتریکی، تنها محلول‌هایی که دارای یون‌های آزاد و متحرک باشند لامپ را روشن می‌کنند.',
+                        table: {
+                            headers: ['نوع ماده', 'نوع ذره سازنده', 'رسانایی در محلول آبی', 'مثال‌های مهم'],
+                            rows: [
+                                ['ترکیب‌های یونی', 'یون‌های مثبت و منفی', '✅ رسانا (لامپ روشن می‌شود)', 'نمک خوراکی (<span class="formula">NaCl</span>)، کات کبود (<span class="formula">CuSO₄</span>)، پتاسیم پرمنگنات'],
+                                ['ترکیب‌های مولکولی', 'مولکول‌های خنثی', '❌ نارسانا (لامپ خاموش می‌ماند)', 'آب مقطر، شکر، اتانول (الکل)، اتیلن گلیکول (ضدیخ)']
+                            ]
+                        },
+                        goldenTip: 'آب مقطر خالص رسانای برق نیست، اما آب لوله‌کشی به دلیل داشتن یون‌های محلول (املاح معدنی) رسانای جریان الکتریکی است.'
+                    },
+                    {
+                        tag: 'پیوند یونی',
+                        title: 'دادوستد الکترون، تشکیل کاتیون و آنیون',
+                        content: 'پیوند یونی زمانی شکل می‌گیرد که یک اتم <strong>فلز</strong> الکترون از دست بدهد و به یون مثبت (<strong>کاتیون</strong>) تبدیل شود، و یک اتم <strong>نافلز</strong> آن الکترون را بگیرد و به یون منفی (<strong>آنیون</strong>) تبدیل شود. جاذبه الکتریکی قوی بین این دو یون ناهم‌نام باعث تشکیل ترکیب یونی می‌شود.',
+                        bullets: [
+                            '<strong>تشکیل سدیم کلرید (NaCl):</strong> اتم سدیم ۱ الکترون از مدار آخر خود را به اتم کلر می‌دهد؛ سدیم به کاتیون <span class="formula">Na⁺</span> و کلر به آنیون <span class="formula">Cl⁻</span> تبدیل می‌شود.',
+                            '<strong>بار الکتریکی کل:</strong> در هر ترکیب یونی، مجموع بارهای مثبت و منفی برابر صفر است؛ بنابراین ترکیب یونی در مجموع <strong>خنثی</strong> است.',
+                            '<strong>ویژگی‌های فیزیکی ترکیب یونی:</strong> جامدهای بلوری و <strong>شکننده</strong>، دارای نقطه ذوب و جوش بالا؛ انحلال آن‌ها در آب باعث <strong>افزایش نقطه جوش</strong> و <strong>کاهش نقطه انجماد</strong> آب می‌شود.'
+                        ]
+                    },
+                    {
+                        tag: 'قانون مهم شیمی',
+                        title: 'قانون پایستگی جرم و نقش یون‌ها در بدن',
+                        content: 'در هر واکنش شیمیایی، اتم‌ها نه به وجود می‌آیند و نه از بین می‌روند؛ بلکه تنها آرایش و پیوند بین آن‌ها تغییر می‌کند. بنابراین <strong>مجموع جرم واکنش‌دهنده‌ها دقیقاً برابر با مجموع جرم فرآورده‌ها است</strong>.',
+                        bullets: [
+                            '<strong>یون سدیم (<span class="formula">Na⁺</span>):</strong> برای تنظیم فعالیت قلب، مغز و اعصاب ضروری است. مقدار مجاز مصرف روزانه نمک حدود <strong>۳/۵ گرم</strong> است و مصرف بیش از آن باعث فشار خون بالا می‌شود.',
+                            '<strong>یون آهن (<span class="formula">Fe²⁺</span>):</strong> جزء اصلی مولکول <strong>هموگلوبین</strong> در گلبول‌های قرمز خون است و نقش حیاتی در اکسیژن‌رسانی به سلول‌های بدن دارد.'
+                        ]
+                    },
+                    {
+                        tag: 'پیوند اشتراکی (کووالانسی)',
+                        title: 'به اشتراک گذاشتن الکترون در نافلزها',
+                        content: 'زمانی که دو اتم <strong>نافلز</strong> به یکدیگر نزدیک می‌شوند، هیچ‌کدام تمایلی به از دست دادن کامل الکترون ندارند. بنابراین الکترون‌های مدار آخر خود را به <strong>اشتراک</strong> می‌گذارند و پیوند اشتراکی می‌سازند.',
+                        bullets: [
+                            '<strong>مولکول آب (<span class="formula">H₂O</span>):</strong> اکسیژن با دو اتم هیدروژن <strong>۲ پیوند اشتراکی یگانه</strong> برقرار می‌کند.',
+                            '<strong>مولکول متان (<span class="formula">CH₄</span>):</strong> کربن با چهار اتم هیدروژن <strong>۴ پیوند اشتراکی یگانه</strong> تشکیل می‌دهد.',
+                            '<strong>مولکول اکسیژن (<span class="formula">O₂</span>):</strong> دو اتم اکسیژن یک پیوند <strong>دوگانه</strong> (۲ جفت الکترون اشتراکی) دارند.',
+                            '<strong>مولکول کربن دی‌اکسید (<span class="formula">CO₂</span>):</strong> اتم کربن در مرکز با هر یک از اتم‌های اکسیژن یک پیوند <strong>دوگانه</strong> برقرار می‌کند.'
+                        ]
+                    }
+                ],
+                quizzes: [
+                    { q: 'چرا محلول نمک در آب رسانای برق است اما محلول شکر در آب نارسانا است؟', a: 'زیرا نمک یک ترکیب یونی است و هنگام حل شدن در آب به یون‌های آزاد مثبت و منفی تفکیک می‌شود که بار الکتریکی را جابه‌جا می‌کنند؛ اما شکر یک ترکیب مولکولی است و هنگام انحلال مولکول‌های خنثی باقی می‌ماند.' },
+                    { q: 'اگر ۲۳ گرم سدیم با ۳۵/۵ گرم کلر واکنش دهد، چند گرم سدیم کلرید تولید می‌شود؟ بر چه اساسی؟', a: '۵۸/۵ گرم سدیم کلرید تولید می‌شود (23 + 35.5 = 58.5)، بر اساس قانون پایستگی جرم.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۳: شیمی ---------------------- */
+            {
+                id: 'ch3', number: '۰۳', icon: '🛢️', domain: 'chemistry',
+                shortTitle: 'به دنبال محیطی بهتر برای زندگی',
+                title: 'فصل ۳: به دنبال محیطی بهتر برای زندگی',
+                subtitle: 'چرخه کربن، نفت خام، هیدروکربن‌ها، برج تقطیر، تولید پلاستیک و حفاظت از محیط زیست',
+                intro: 'در این فصل می‌آموزیم که سوخت‌های فسیلی چگونه چرخه طبیعی کربن را بر هم می‌زنند، نفت خام چگونه به فرآورده‌های مفید تبدیل می‌شود و راهکارهای حفاظت از کره زمین چیست.',
+                objectives: ['درک چرخه کربن و پیامدهای گرمایش جهانی', 'شناخت هیدروکربن‌ها و رابطه تعداد کربن با نقطه جوش', 'آشنایی با اساس کار برج تقطیر و برش‌های نفتی', 'یادگیری واکنش بسپارشی‌شدن اتن و آشنایی با ابوریحان بیرونی'],
+                sections: [
+                    {
+                        tag: 'محیط زیست و چرخه‌ها',
+                        title: 'چرخه کربن و گرمایش جهانی',
+                        content: 'در طبیعت چرخه‌های متعددی مانند چرخه آب، کربن و نیتروژن وجود دارد که با هم در تعادل‌اند. سوزاندن بی‌رویه <strong>سوخت‌های فسیلی</strong> (زغال‌سنگ، نفت و گاز) مقدار گاز <strong>کربن دی‌اکسید (<span class="formula">CO₂</span>)</strong> هواکره را به شدت افزایش می‌دهد.',
+                        bullets: [
+                            'افزایش <span class="formula">CO₂</span> باعث تشدید اثر گلخانه‌ای و <strong>گرمایش جهانی</strong> می‌شود.',
+                            'نتیجه آن <strong>ذوب یخ‌های قطبی</strong>، بالا آمدن سطح آب اقیانوس‌ها، به خطر افتادن شهرهای ساحلی و تغییرات شدید آب‌وهوایی است.'
+                        ],
+                        goldenTip: 'برای کمک به چرخه کربن باید درخت‌کاری را گسترش دهیم، از انرژی‌های تجدیدپذیر استفاده کنیم و مصرف سوخت‌های فسیلی را کاهش دهیم.'
+                    },
+                    {
+                        tag: 'نفت خام و هیدروکربن‌ها',
+                        title: 'سهم مصرف نفت خام و ویژگی‌های هیدروکربن‌ها',
+                        content: 'نفت خام مخلوطی پیچیده از صدها نوع <strong>هیدروکربن</strong> است؛ مولکول‌هایی که فقط از دو عنصر <strong>کربن (C)</strong> و <strong>هیدروژن (H)</strong> ساخته شده‌اند. متأسفانه حدود <strong>۹۰ درصد</strong> نفت خام استخراجی صرف سوختن و تولید انرژی می‌شود و تنها <strong>۱۰ درصد</strong> آن صرف ساخت فرآورده‌های ارزشمند پتروشیمی و پلاستیک می‌گردد.',
+                        bullets: [
+                            'با <strong>افزایش تعداد اتم‌های کربن</strong> در یک هیدروکربن: نیروی ربایش بین مولکولی <strong>بیشتر</strong> می‌شود.',
+                            'نقطه جوش و دمای میعان <strong>افزایش</strong> می‌یابد.',
+                            'گرانروی (چسبندگی) افزایش یافته و <strong>جاری شدن آن سخت‌تر</strong> می‌شود (برای مثال قیر نسبت به بنزین کربن بسیار بیشتری دارد).'
+                        ]
+                    },
+                    {
+                        tag: 'جداسازی اجزای نفت',
+                        title: 'تقطیر ساده و برج تقطیر',
+                        content: 'روش اصلی جداسازی اجزای نفت خام، <strong>تقطیر</strong> است که بر پایه <strong>تفاوت در نقطه جوش</strong> ترکیبات انجام می‌شود. در پالایشگاه از <strong>برج تقطیر</strong> استفاده می‌کنند که پایین آن بسیار گرم و بالای آن سردتر است.',
+                        bullets: [
+                            'مخلوطی که در یک ارتفاع مشخص از برج تقطیر جمع‌آوری می‌شود را یک <strong>«برش نفتی»</strong> می‌نامند.',
+                            'هیدروکربن‌های <strong>سبک‌تر</strong> (با نقطه جوش پایین‌تر، مثل گاز و بنزین) در <strong>بالای برج</strong> و ترکیبات <strong>سنگین‌تر</strong> (مثل نفت سفید، گازوئیل و قیر) در <strong>پایین برج</strong> جدا می‌شوند.'
+                        ]
+                    },
+                    {
+                        tag: 'واکنش‌های مهم',
+                        title: 'سوختن متان و بسپارشی‌شدن اتن (تولید پلاستیک)',
+                        content: 'دو واکنش کلیدی شیمیایی در این فصل عبارت‌اند از:',
+                        formula: 'CH₄ + 2O₂ → CO₂ + 2H₂O + گرما   |   n C₂H₄ → (C₂H₄)ₙ',
+                        bullets: [
+                            '<strong>سوختن متان (گاز شهری):</strong> با اکسیژن ترکیب شده و کربن دی‌اکسید، بخار آب و گرمای زیادی تولید می‌کند.',
+                            '<strong>بسپارشی شدن اتن:</strong> گاز بی‌رنگ <strong>اتن (<span class="formula">C₂H₄</span>)</strong> که برای رساندن میوه‌های نارس نیز کاربرد دارد، در شرایط ویژه به مولکول غول‌پیکر <strong>پلی‌اتن (پلاستیک)</strong> تبدیل می‌شود.'
+                        ]
+                    },
+                    {
+                        tag: 'مشاهیر علمی ایران',
+                        title: 'ابوریحان بیرونی',
+                        content: 'دانشمند، ریاضی‌دان و اخترشناس نامدار ایرانی در قرن چهارم و پنجم هجری که با روش‌های دقیق مثلثاتی توانست <strong>شعاع کره زمین</strong> را با دقتی شگفت‌انگیز اندازه‌گیری کند و در ساخت و کاربرد <strong>اسطرلاب</strong> مهارت بی‌نظیری داشت.'
+                    }
+                ],
+                quizzes: [
+                    { q: 'رابطه تعداد اتم‌های کربن در هیدروکربن‌ها با نقطه جوش و گرانروی چیست؟', a: 'هرچه تعداد اتم‌های کربن بیشتر شود، نیروی ربایش بین مولکولی قوی‌تر می‌شود؛ در نتیجه نقطه جوش و گرانروی افزایش یافته و جاری شدن مایع سخت‌تر می‌شود.' },
+                    { q: 'در برج تقطیر، بنزین بالاتر جدا می‌شود یا گازوئیل؟ چرا؟', a: 'بنزین بالاتر جدا می‌شود؛ زیرا مولکول‌های بنزین کربن کمتری دارند و نقطه جوش آن‌ها پایین‌تر از گازوئیل است.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۴: فیزیک ---------------------- */
+            {
+                id: 'ch4', number: '۰۴', icon: '🏃', domain: 'physics',
+                shortTitle: 'حرکت چیست؟',
+                title: 'فصل ۴: حرکت چیست؟',
+                subtitle: 'مسافت و جابه‌جایی، تندی و سرعت متوسط، تبدیل یکا، حرکت یکنواخت و شتاب متوسط (همراه با مثال‌های حل‌شده)',
+                intro: 'برای توصیف دقیق حرکت اجسام در فیزیک، تنها گفتن «تند» یا «کند» کافی نیست. در این فصل یاد می‌گیریم چگونه حرکت را با مفاهیم دقیق ریاضی یعنی مسافت، جابه‌جایی، سرعت و شتاب اندازه‌گیری کنیم.',
+                objectives: ['تفکیک دقیق مسافت (نرده‌ای) از جابه‌جایی (برداری)', 'محاسبه تندی متوسط و تبدیل km/h به m/s', 'محاسبه سرعت متوسط و شتاب متوسط با حل مسائل عددی'],
+                sections: [
+                    {
+                        tag: 'مفاهیم پایه حرکت',
+                        title: 'تفاوت مسافت پیموده‌شده و جابه‌جایی',
+                        content: 'وقتی متحرکی از مبدأ به مقصد می‌رود، دو کمیت برای توصیف مسیر او تعریف می‌کنیم:',
+                        bullets: [
+                            '<strong>مسافت پیموده‌شده (<span class="formula">l</span>):</strong> طول کل مسیر واقعی طی شده توسط متحرک است. یک کمیت عددی (بدون جهت) است.',
+                            '<strong>جابه‌جایی (<span class="formula">d</span>):</strong> کوتاه‌ترین فاصله مستقیم (بردار) از نقطه شروع (مبدأ) تا نقطه پایان (مقصد) است. هم مقدار و هم <strong>جهت</strong> دارد.',
+                            '<strong>نکته طلایی:</strong> تنها زمانی اندازه مسافت با اندازه جابه‌جایی برابر است که متحرک روی یک <strong>خط راست و بدون تغییر جهت</strong> حرکت کند.'
+                        ]
+                    },
+                    {
+                        tag: 'فرمول‌ها و تبدیل یکا',
+                        title: 'تندی متوسط، سرعت متوسط و شتاب متوسط',
+                        formula: 's_av = l / t   |   v_av = d / t   |   a_av = Δv / t',
+                        table: {
+                            headers: ['کمیت', 'فرمول', 'یکای استاندارد (SI)', 'نوع کمیت'],
+                            rows: [
+                                ['تندی متوسط', '<span class="formula">l / t</span>', 'متر بر ثانیه (<span class="formula">m/s</span>)', 'بدون جهت (نرده‌ای)'],
+                                ['سرعت متوسط', '<span class="formula">d / t</span>', 'متر بر ثانیه (<span class="formula">m/s</span>)', 'برداری (دارای جهت)'],
+                                ['شتاب متوسط', '<span class="formula">(v₂ - v₁) / t</span>', 'متر بر مجذور ثانیه (<span class="formula">m/s²</span>)', 'برداری (نرخ تغییر سرعت)']
+                            ]
+                        },
+                        goldenTip: 'برای تبدیل کیلومتر بر ساعت (km/h) به متر بر ثانیه (m/s) عدد را بر ۳/۶ تقسیم کنید و برای تبدیل برعکس، آن را در ۳/۶ ضرب کنید.'
+                    },
+                    {
+                        tag: 'انواع حرکت',
+                        title: 'تندی لحظه‌ای و حرکت یکنواخت',
+                        content: 'عددی که عقربه سرعت‌سنج خودرو در هر لحظه نشان می‌دهد، <strong>تندی لحظه‌ای</strong> است. در <strong>حرکت یکنواخت روی خط راست</strong>، جسم در زمان‌های برابر، مسافت‌های برابر می‌پیماید و سرعت لحظه‌ای و متوسط آن ثابت و برابر است (شتاب صفر).'
+                    },
+                    {
+                        tag: 'مثال‌های حل‌شده عددی',
+                        title: 'حل گام‌به‌گام مسائل امتحانی حرکت',
+                        isExample: true,
+                        examples: [
+                            {
+                                title: 'مثال ۱: تبدیل یکا و تندی متوسط',
+                                problem: 'خودرویی با تندی ثابت ۷۲ کیلومتر بر ساعت حرکت می‌کند. تندی آن چند متر بر ثانیه است و در ۱۰ ثانیه چند متر طی می‌کند؟',
+                                solution: 'ابتدا تبدیل یکا: <span class="formula">72 ÷ 3.6 = 20 m/s</span>.<br>سپس محاسبه مسافت: <span class="formula">l = s × t = 20 × 10 = 200 m</span>.'
+                            },
+                            {
+                                title: 'مثال ۲: محاسبه شتاب متوسط',
+                                problem: 'موتورسواری از حال سکون شروع به حرکت می‌کند و پس از ۵ ثانیه سرعت آن به ۱۵ متر بر ثانیه می‌رسد. شتاب متوسط آن را بیابید.',
+                                solution: 'چون از حال سکون شروع کرده، <span class="formula">v₁ = 0</span> و <span class="formula">v₂ = 15 m/s</span>.<br><span class="formula">a_av = (v₂ - v₁) / t = (15 - 0) / 5 = 3 m/s²</span>.'
+                            }
+                        ]
+                    }
+                ],
+                quizzes: [
+                    { q: 'اگر دونده‌ای یک دور کامل دور یک پیست دایره‌ای ۴۰۰ متری بزند، مسافت و جابه‌جایی او چقدر است؟', a: 'مسافت او ۴۰۰ متر است، اما جابه‌جایی او صفر متر است؛ زیرا نقطه شروع و پایان حرکت بر هم منطبق است.' },
+                    { q: 'تفاوت اصلی بین تندی متوسط و سرعت متوسط چیست؟', a: 'تندی متوسط از تقسیم مسافت بر زمان به دست می‌آید و جهت ندارد، اما سرعت متوسط از تقسیم جابه‌جایی بر زمان به دست می‌آید و دارای جهت است.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۵: فیزیک ---------------------- */
+            {
+                id: 'ch5', number: '۰۵', icon: '⚡', domain: 'physics',
+                shortTitle: 'نیرو',
+                title: 'فصل ۵: نیرو',
+                subtitle: 'قوانین سه‌گانه نیوتون، تفاوت جرم و وزن، نیروی عمودی سطح و اصطکاک (همراه با مثال‌های حل‌شده)',
+                intro: 'در این فصل می‌آموزیم که چگونه نیروهای مختلف بر اجسام اثر می‌گذارند و سه قانون بنیادی نیوتون چه نقشی در توصیف حرکت و تعادل جهان اطراف ما دارند.',
+                objectives: ['درک نیروهای متوازن و نامتوازن و قانون اول نیوتون', 'حل مسائل قانون دوم نیوتون (F=ma) و وزن (W=mg)', 'تشخیص نیروهای کنش و واکنش و تفاوت اصطکاک ایستایی و جنبشی'],
+                sections: [
+                    {
+                        tag: 'قوانین حرکت نیوتون',
+                        title: 'قانون اول و دوم نیوتون',
+                        content: '<strong>قانون اول نیوتون (لختی):</strong> اگر برآیند نیروهای وارد بر جسمی صفر باشد (نیروهای متوازن)، اگر جسم ساکن باشد ساکن می‌ماند و اگر در حال حرکت باشد با سرعت ثابت روی خط راست حرکت می‌کند.',
+                        formula: 'F_net = m × a',
+                        bullets: [
+                            '<strong>قانون دوم نیوتون:</strong> هرگاه برآیند نیروهای وارد بر جسم صفر نباشد (نامتوازن)، جسم شتاب می‌گیرد. این شتاب با نیروی خالص <strong>نسبت مستقیم</strong> و با جرم جسم <strong>نسبت وارون</strong> دارد.'
+                        ]
+                    },
+                    {
+                        tag: 'گرانش و وزن',
+                        title: 'تفاوت جرم و وزن در سیاره‌های مختلف',
+                        formula: 'W = m × g',
+                        content: '<strong>جرم (m)</strong> مقدار ماده تشکیل‌دهنده جسم است که با ترازو اندازه‌گیری می‌شود و در همه‌جای جهان ثابت است (یکا: کیلوگرم). اما <strong>وزن (W)</strong> نیروی گرانشی است که سیاره به جسم وارد می‌کند (یکا: نیوتون) و به محل جسم بستگی دارد.',
+                        table: {
+                            headers: ['جرم آسمانی', 'مقدار شتاب گرانش (g)', 'وزن یک جسم ۱۰ کیلوگرمی'],
+                            rows: [
+                                ['زمین', '<span class="formula">9.8 ≈ 10 N/kg</span>', '۱۰۰ نیوتون'],
+                                ['ماه', '<span class="formula">1.6 N/kg</span>', '۱۶ نیوتون'],
+                                ['مریخ', '<span class="formula">3.7 N/kg</span>', '۳۷ نیوتون']
+                            ]
+                        }
+                    },
+                    {
+                        tag: 'قانون سوم و نیروهای سطحی',
+                        title: 'کنش و واکنش، نیروی عمودی سطح و اصطکاک',
+                        bullets: [
+                            '<strong>قانون سوم نیوتون (کنش و واکنش):</strong> نیروها همیشه به صورت جفت ظاهر می‌شوند؛ آن‌ها <strong>هم‌اندازه</strong> و در <strong>خلاف جهت</strong> یکدیگرند و بر <strong>دو جسم مختلف</strong> وارد می‌شوند (پس هرگز همدیگر را خنثی نمی‌کنند!).',
+                            '<strong>نیروی عمودی سطح (<span class="formula">F_N</span>):</strong> نیرویی که از طرف سطح تکیه‌گاه به صورت عمود بر جسم وارد می‌شود.',
+                            '<strong>نیروی اصطکاک:</strong> ناشی از فرورفتن ناهمواری‌های میکروسکوپی دو سطح تماس در یکدیگر است و به دو نوع <strong>ایستایی</strong> (ممانعت از شروع حرکت) و <strong>جنبشی</strong> (مخالفت با ادامه حرکت) تقسیم می‌شود.'
+                        ]
+                    },
+                    {
+                        tag: 'مثال‌های حل‌شده عددی',
+                        title: 'حل مسائل نیرو و شتاب',
+                        isExample: true,
+                        examples: [
+                            {
+                                title: 'مثال ۱: محاسبه شتاب از روی نیرو',
+                                problem: 'به جسمی به جرم ۴ کیلوگرم، نیروی خالص ۲۰ نیوتون وارد می‌شود. شتاب حرکت آن چقدر است؟',
+                                solution: '<span class="formula">F = m × a  ⇒  a = F / m = 20 / 4 = 5 m/s²</span>.'
+                            },
+                            {
+                                title: 'مثال ۲: محاسبه وزن در ماه',
+                                problem: 'وزن یک فضانورد با جرم ۶۰ کیلوگرم در کره زمین و ماه چقدر است؟',
+                                solution: 'در زمین: <span class="formula">W = 60 × 10 = 600 N</span>.<br>در ماه: <span class="formula">W = 60 × 1.6 = 96 N</span>.'
+                            }
+                        ]
+                    }
+                ],
+                quizzes: [
+                    { q: 'چرا نیروهای کنش و واکنش همدیگر را خنثی نمی‌کنند؟', a: 'زیرا این دو نیرو بر دو جسم متفاوت وارد می‌شوند؛ تنها نیروهایی می‌توانند یکدیگر را خنثی کنند که بر یک جسم واحد وارد شوند.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۶: زمین‌شناسی ---------------------- */
+            {
+                id: 'ch6', number: '۰۶', icon: '🌋', domain: 'earth',
+                shortTitle: 'زمین‌ساخت ورقه‌ای',
+                title: 'فصل ۶: زمین‌ساخت ورقه‌ای',
+                subtitle: 'ابرقاره پانگه‌آ، شواهد وگنر، حرکت ورقه‌های سنگ‌کره، تشکیل زاگرس، سونامی و گسل‌ها',
+                intro: 'در این فصل می‌آموزیم که پوسته زمین ثابت نیست و از قطعات عظیمی به نام ورقه‌های سنگ‌کره ساخته شده است که بر روی سست‌کره حرکت می‌کنند و کوه‌ها، اقیانوس‌ها و زمین‌لرزه‌ها را پدید می‌آورند.',
+                objectives: ['درک تاریخچه پانگه‌آ و شواهد آلفرد وگنر', 'تشخیص سه نوع حرکت ورقه‌های سنگ‌کره', 'شناخت تفاوت درزه و گسل و علت ایجاد سونامی'],
+                sections: [
+                    {
+                        tag: 'تاریخچه قاره‌ها',
+                        title: 'ابرقاره پانگه‌آ و شواهد آلفرد وگنر',
+                        content: 'حدود ۲۰۰ میلیون سال پیش، تمام خشکی‌های زمین به هم متصل بودند و ابرقاره‌ای به نام <strong>پانگه‌آ</strong> را می‌ساختند که توسط اقیانوس واحد <strong>پانتالاسا</strong> احاطه شده بود. سپس پانگه‌آ به دو خشکی شمالی (<strong>لورازیا</strong>) و جنوبی (<strong>گندوانا</strong>) تقسیم شد و بین آن‌ها <strong>دریای تتیس</strong> پدید آمد (دریاچه خزر بازمانده دریای تتیس است).',
+                        bullets: [
+                            '<strong>شواهد آلفرد وگنر:</strong> انطباق حاشیه قاره‌ها (مثل جورچین)، تشابه فسیل‌های دو سوی اقیانوس، تشابه سنگ‌شناسی و رشته‌کوه‌ها، و آثار یخچال‌های قدیمی در مناطق گرمسیری.'
+                        ]
+                    },
+                    {
+                        tag: 'حرکت ورقه‌ها',
+                        title: 'گسترش بستر اقیانوس و انواع حرکت ورقه‌ها',
+                        content: 'ورقه‌های <strong>سنگ‌کره</strong> بر اثر جریان‌های همرفتی درون زمین روی لایه خمیری <strong>سست‌کره</strong> حرکت می‌کنند:',
+                        bullets: [
+                            '<strong>حرکت دورشونده:</strong> باعث خروج ماگما و ایجاد پوسته اقیانوسی جدید می‌شود (نظریه <strong>هری هس</strong>؛ مانند بستر اقیانوس اطلس و دریای سرخ).',
+                            '<strong>حرکت نزدیک‌شونده (برخوردی و فرورانش):</strong> برخورد ورقه <strong>عربستان و ایران</strong> باعث پیدایش <strong>رشته‌کوه زاگرس</strong> شده است. در فرورانش، ورقه اقیانوسی سنگین‌تر به زیر ورقه قاره‌ای می‌رود و <strong>کمربند لرزه‌خیز اقیانوس آرام</strong> را می‌سازد.',
+                            '<strong>حرکت امتدادلغز:</strong> ورقه‌ها در کنار یکدیگر می‌لغزند و باعث زمین‌لرزه‌های شدید می‌شوند.'
+                        ]
+                    },
+                    {
+                        tag: 'شکستگی‌ها و سونامی',
+                        title: 'گسل، درزه و امواج سونامی',
+                        content: 'اگر شکستگی سنگ‌های پوسته زمین همراه با <strong>جابه‌جایی</strong> باشد آن را <strong>گسل</strong> و اگر <strong>بدون جابه‌جایی</strong> باشد آن را <strong>درزه</strong> می‌نامند. زمین‌لرزه‌های شدید در کف دریا می‌تواند آب اقیانوس را جابه‌جا کرده و امواج غول‌پیکر و ویرانگر <strong>سونامی</strong> را تولید کند.'
+                    }
+                ],
+                quizzes: [
+                    { q: 'عامل اصلی حرکت ورقه‌های سنگ‌کره روی سست‌کره چیست؟', a: 'جریان‌های همرفتی (گرمایی) که در بخش بالایی گوشته (سست‌کره) اتفاق می‌افتد.' },
+                    { q: 'تفاوت اصلی درزه و گسل چیست؟', a: 'هر دو شکستگی در سنگ‌ها هستند؛ اما در گسل، دو طرف شکستگی نسبت به هم جابه‌جا شده‌اند ولی در درزه جابه‌جایی رخ نداده است.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۷: زمین‌شناسی ---------------------- */
+            {
+                id: 'ch7', number: '۰۷', icon: '🦴', domain: 'earth',
+                shortTitle: 'آثاری از گذشته زمین',
+                title: 'فصل ۷: آثاری از گذشته زمین',
+                subtitle: 'شرایط و روش‌های تشکیل فسیل، فسیل‌های راهنما و کاربرد فسیل‌ها در کشف گذشته زمین',
+                intro: 'فسیل‌ها پنجره‌ای رو به تاریخ چند صد میلیون ساله کره زمین هستند. در این فصل با شرایط تشکیل، انواع فسیل‌سازی و کاربردهای شگفت‌انگیز فسیل‌ها در علم زمین‌شناسی آشنا می‌شویم.',
+                objectives: ['درک شرایط اصلی تشکیل فسیل و محیط‌های مناسب', 'آشنایی با انواع فسیل‌سازی (قالب و جانشینی)', 'شناخت ویژگی‌های فسیل راهنما و کاربردهای فسیل‌ها'],
+                sections: [
+                    {
+                        tag: 'فسیل‌شناسی',
+                        title: 'شرایط تشکیل فسیل و محیط‌های مناسب',
+                        content: 'فسیل به آثار و بقایای جانداران گذشته که در میان سنگ‌های رسوبی باقی مانده‌اند گفته می‌شود.',
+                        bullets: [
+                            '<strong>شرایط تشکیل:</strong> ۱. داشتن قسمت‌های سخت (استخوان، دندان، صدف) ۲. دور ماندن سریع از اکسیژن، باکتری‌ها و لاشخورها.',
+                            '<strong>مناسب‌ترین محیط:</strong> <strong>دریاها</strong> به دلیل آرامش محیط و رسوب‌گذاری سریع.',
+                            '<strong>محیط‌های غیردریایی:</strong> یخچال‌ها (ماموت‌ها)، صمغ گیاهان (کهربا و حشرات)، معادن نمک (مرد نمکی) و خاکستر آتشفشانی.'
+                        ]
+                    },
+                    {
+                        tag: 'روش‌های فسیل‌سازی',
+                        title: 'انواع راه‌های تشکیل فسیل',
+                        bullets: [
+                            'حفظ شدن کامل جاندار در یخ، کهربا یا نمک.',
+                            'باقی ماندن قسمت‌های سخت بدن (صدف و استخوان).',
+                            'جانشینی مواد معدنی (مانند سیلیسی شدن و آهکی شدن تنه درختان).',
+                            'تشکیل <strong>قالب داخلی</strong> و <strong>قالب خارجی</strong> و همچنین آثار زیستی (مثل ردپا).'
+                        ]
+                    },
+                    {
+                        tag: 'کاربرد فسیل‌ها',
+                        title: 'فسیل راهنما و اصل کلیدی زمین‌شناسی',
+                        content: '<strong>فسیل راهنما</strong> فسیلی است که در بازه زمانی کوتاهی زندگی کرده اما گستردگی جغرافیایی وسیعی داشته است. اصل کلیدی زمین‌شناسی می‌گوید: <strong>«حال کلیدی برای گذشته است»</strong>.',
+                        bullets: [
+                            'تعیین سن نسبی لایه‌های رسوبی (هر لایه از لایه بالایی خود قدیمی‌تر است).',
+                            'اکتشاف ذخایر <strong>نفت و گاز</strong> زیرزمینی.',
+                            'اثبات جابه‌جایی قاره‌ها و بازسازی آب‌وهوای گذشته زمین.'
+                        ]
+                    }
+                ],
+                quizzes: [
+                    { q: 'چرا درصد بسیار کمی از جاندارانی که می‌میرند به فسیل تبدیل می‌شوند؟', a: 'زیرا بیشتر جانداران فاقد بخش‌های سخت هستند یا بلافاصله توسط لاشخورها، اکسیژن و باکتری‌های تجزیه‌کننده از بین می‌روند.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۸: فیزیک ---------------------- */
+            {
+                id: 'ch8', number: '۰۸', icon: '💧', domain: 'physics',
+                shortTitle: 'فشار و آثار آن',
+                title: 'فصل ۸: فشار و آثار آن',
+                subtitle: 'فرمول فشار، فشار مایعات، ظروف مرتبط، اصل پاسکال و بالابر هیدرولیکی، فشار هوا و برادران بنوموسی',
+                intro: 'چرا چاقوی تیز راحت‌تر می‌برد؟ چرا سدها را در پایین ضخیم‌تر می‌سازند؟ و ترمز هیدرولیکی خودرو چگونه کار می‌کند؟ در این فصل پاسخ تمام این پرسش‌ها را با زبان فیزیک می‌یابیم.',
+                objectives: ['محاسبه فشار جامدات با فرمول P=F/A', 'درک فشار مایعات و اصل پاسکال', 'آشنایی با آزمایش توریچلی و فشار هوا'],
+                sections: [
+                    {
+                        tag: 'فرمول فشار',
+                        title: 'تعریف فشار و فشار در جامدات',
+                        formula: 'P = F / A   |   1 Pa = 1 N/m²',
+                        content: 'فشار برابر است با مقدار نیروی عمودی وارد بر واحد سطح. یکای استاندارد آن <strong>پاسکال (Pa)</strong> است. هرچه سطح تماس کمتر باشد، فشار بیشتر می‌شود (مثل نوک سوزن) و هرچه سطح بزرگ‌تر باشد، فشار کمتر است (مثل کفش اسکی).'
+                    },
+                    {
+                        tag: 'مایعات و اصل پاسکال',
+                        title: 'فشار در مایعات، ظروف مرتبط و دستگاه هیدرولیک',
+                        formula: 'F₁ / A₁ = F₂ / A₂',
+                        bullets: [
+                            'فشار در داخل مایع فقط به <strong>عمق</strong> و نوع مایع بستگی دارد و به شکل و سطح مقطع ظرف وابسته نیست (قانون <strong>ظروف مرتبط</strong>).',
+                            '<strong>اصل پاسکال:</strong> فشار وارد بر مایع محصور، بدون کم و کاست به تمام نقاط آن منتقل می‌شود. کاربرد آن در <strong>ترمز و بالابر هیدرولیکی</strong> است.'
+                        ]
+                    },
+                    {
+                        tag: 'فشار هوا و مشاهیر',
+                        title: 'آزمایش توریچلی، اوتو فون گریکه و برادران بنوموسی',
+                        bullets: [
+                            'با <strong>افزایش ارتفاع</strong> از سطح دریا، فشار هوا کاهش می‌یابد.',
+                            '<strong>آزمایش توریچلی:</strong> نشان داد فشار هوا در سطح دریا معادل فشار ستونی از جیوه به ارتفاع <strong>۷۶ سانتی‌متر</strong> است.',
+                            '<strong>برادران بنوموسی:</strong> دانشمندان بزرگ ایرانی که در <strong>کتاب الحیل</strong> ابزارهای مکانیکی و هیدرولیکی شگفت‌انگیزی همچون <strong>کأس‌العدل (جام عدالت)</strong> را طراحی کردند.'
+                        ]
+                    },
+                    {
+                        tag: 'مثال‌های حل‌شده عددی',
+                        title: 'حل مسائل فشار',
+                        isExample: true,
+                        examples: [
+                            {
+                                title: 'مثال ۱: محاسبه فشار جامد',
+                                problem: 'آجری به وزن ۴۰ نیوتون روی سطحی به مساحت ۰/۲ متر مربع قرار دارد. فشار وارد بر سطح چقدر است؟',
+                                solution: '<span class="formula">P = F / A = 40 / 0.2 = 200 Pa</span>.'
+                            }
+                        ]
+                    }
+                ],
+                quizzes: [
+                    { q: 'چرا دیواره سدها را در پایین ضخیم‌تر از بالا می‌سازند؟', a: 'زیرا فشار مایعات با افزایش عمق زیاد می‌شود و در پایین سد، آب فشار بسیار بیشتری به دیواره وارد می‌کند.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۹: فیزیک ---------------------- */
+            {
+                id: 'ch9', number: '۰۹', icon: '⚙️', domain: 'physics',
+                shortTitle: 'ماشین‌ها',
+                title: 'فصل ۹: ماشین‌ها',
+                subtitle: 'ماشین‌های ساده، گشتاور نیرو، مزیت مکانیکی، قرقره‌ها، پایستگی کار و معرفی ابن‌سینا',
+                intro: 'ماشین‌ها ابزارهایی هستند که انجام کارها را برای انسان آسان‌تر می‌کنند. در این فصل با اهرم‌ها، قرقره‌ها، گشتاور نیرو و مزیت مکانیکی آشنا می‌شویم.',
+                objectives: ['درک گشتاور و شرط تعادل اهرم‌ها', 'محاسبه مزیت مکانیکی و شناخت انواع قرقره', 'آشنایی با پایستگی انرژی و کتاب معیارالعقول ابن‌سینا'],
+                sections: [
+                    {
+                        tag: 'گشتاور و تعادل',
+                        title: 'ماشین‌های ساده و گشتاور نیرو',
+                        formula: 'M = F × d  (N·m)',
+                        content: 'ماشین‌های ساده شامل <strong>اهرم، قرقره، سطح شیب‌دار، چرخ و محور و چرخ‌دنده</strong> هستند. <strong>گشتاور نیرو (M)</strong> اثر چرخانندگی نیرو است و از حاصل‌ضرب نیرو در فاصله تا تکیه‌گاه به دست می‌آید. <strong>شرط تعادل:</strong> مجموع گشتاور ساعتگرد = مجموع گشتاور پادساعتگرد.'
+                    },
+                    {
+                        tag: 'مزیت مکانیکی و قرقره',
+                        title: 'انواع قرقره و مزیت مکانیکی',
+                        bullets: [
+                            '<strong>مزیت مکانیکی:</strong> نسبت نیروی مقاوم (R) به نیروی محرک (E). اگر بزرگ‌تر از ۱ باشد، ماشین با نیروی کمتر بار سنگین‌تری را جابه‌جا می‌کند.',
+                            '<strong>قرقره ثابت:</strong> مزیت مکانیکی برابر با <strong>۱</strong> دارد و فقط جهت نیرو را تغییر می‌دهد.',
+                            '<strong>قرقره متحرک و مرکب:</strong> مزیت مکانیکی بزرگ‌تر از ۱ دارند و نیروی کمتری برای بلند کردن اجسام نیاز دارند.'
+                        ]
+                    },
+                    {
+                        tag: 'قانون انرژی و تاریخ علم',
+                        title: 'پایستگی انرژی و ابن‌سینا',
+                        content: 'در یک ماشین ایده‌آل (بدون اصطکاک)، <strong>کار ورودی = کار خروجی</strong> است؛ یعنی ماشین هیچ‌گاه انرژی تولید نمی‌کند. دانشمند برجسته ایرانی <strong>ابن‌سینا</strong> در کتاب <strong>معیارالعقول</strong> به بررسی علمی ماشین‌های ساده پرداخته است.'
+                    }
+                ],
+                quizzes: [
+                    { q: 'مزیت مکانیکی یک قرقره ثابت چقدر است و چه کمکی به ما می‌کند؟', a: 'مزیت مکانیکی آن ۱ است؛ نیروی ما را کم نمی‌کند اما با تغییر جهت نیرو، کار کشیدن را آسان‌تر می‌سازد.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۱۰: نجوم ---------------------- */
+            {
+                id: 'ch10', number: '۱۰', icon: '🪐', domain: 'earth',
+                shortTitle: 'نگاهی به فضا',
+                title: 'فصل ۱۰: نگاهی به فضا',
+                subtitle: 'نجوم، رصدخانه مراغه، واحدهای فضایی، خورشید، صورت‌های فلکی، منظومه شمسی و سامانه GPS',
+                intro: 'سفری هیجان‌انگیز به اعماق کیهان! از ابزارهای نجومی دانشمندان ایرانی تا شناخت سیارات سنگی و گازی منظومه شمسی و کارکرد ماهواره‌های موقعیت‌یاب.',
+                objectives: ['آشنایی با رصدخانه مراغه و خواجه نصیرالدین طوسی', 'مقایسه واحد نجومی و سال نوری', 'شناخت سیارات درونی و بیرونی و سامانه GPS'],
+                sections: [
+                    {
+                        tag: 'تاریخ نجوم و ابزارها',
+                        title: 'علم نجوم، اسطرلاب و رصدخانه مراغه',
+                        content: 'ایرانیان نقش بزرگی در علم نجوم داشته‌اند؛ از جمله تأسیس <strong>رصدخانه مراغه</strong> توسط <strong>خواجه نصیرالدین طوسی</strong>. در قرن ۱۷ نیز <strong>گالیله</strong> با اختراع تلسکوپ انقلابی در شناخت کیهان ایجاد کرد.'
+                    },
+                    {
+                        tag: 'فواصل کیهانی و خورشید',
+                        title: 'واحد نجومی (AU)، سال نوری و ترکیب خورشید',
+                        bullets: [
+                            '<strong>واحد نجومی (AU):</strong> فاصله میانگین زمین تا خورشید (حدود ۱۵۰ میلیون کیلومتر).',
+                            '<strong>سال نوری:</strong> مسافتی که نور با سرعت ۳۰۰ هزار کیلومتر بر ثانیه در مدت یک سال طی می‌کند.',
+                            '<strong>ترکیب خورشید:</strong> حدود <strong>۷۳٪ هیدروژن</strong>، <strong>۲۵٪ هلیم</strong> و <strong>۲٪ سایر عناصر</strong>.'
+                        ]
+                    },
+                    {
+                        tag: 'منظومه شمسی و GPS',
+                        title: 'سیارات، صورت‌های فلکی و موقعیت‌یابی',
+                        bullets: [
+                            'از صورت‌های فلکی <strong>دب اکبر و دب اصغر</strong> برای یافتن <strong>ستاره قطبی (شمال جغرافیایی)</strong> استفاده می‌شود.',
+                            '<strong>سیارات درونی (سنگی):</strong> عطارد، زهره، زمین، مریخ.',
+                            '<strong>سیارات بیرونی (گازی):</strong> مشتری، زحل، اورانوس، نپتون.',
+                            '<strong>کمربند سیارک‌ها:</strong> بین مدار مریخ و مشتری قرار دارد.',
+                            '<strong>سامانه GPS:</strong> برای تعیین دقیق موقعیت یک نقطه روی زمین به حداقل <strong>۳ ماهواره</strong> نیاز دارد.'
+                        ]
+                    }
+                ],
+                quizzes: [
+                    { q: 'تفاوت شهاب با شهاب‌سنگ چیست؟', a: 'شهاب هنگام ورود به جو زمین به طور کامل می‌سوزد و نور ایجاد می‌کند، اما شهاب‌سنگ بخشی است که نسوخته و به سطح زمین برخورد می‌کند.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۱۱: زیست‌شناسی ---------------------- */
+            {
+                id: 'ch11', number: '۱۱', icon: '🦠', domain: 'biology',
+                shortTitle: 'گوناگونی جانداران',
+                title: 'فصل ۱۱: گوناگونی جانداران',
+                subtitle: 'کلید دوراهی، ۵ سلسله جانداران، نام‌گذاری لینه، باکتری‌ها، آغازیان، قارچ‌ها و ویروس‌ها',
+                intro: 'میلیون‌ها نوع جاندار روی کره زمین زندگی می‌کنند. در این فصل یاد می‌گیریم زیست‌شناسان چگونه این گوناگونی شگفت‌انگیز را طبقه‌بندی و نام‌گذاری می‌کنند.',
+                objectives: ['آشنایی با کلید شناسایی دوراهی و ۵ سلسله جانداران', 'درک نام‌گذاری دوجمله‌ای لینه', 'مقایسه باکتری‌ها، آغازیان، قارچ‌ها و ویروس‌ها'],
+                sections: [
+                    {
+                        tag: 'اصول طبقه‌بندی',
+                        title: 'کلید شناسایی دوراهی و نام‌گذاری دوجمله‌ای لینه',
+                        content: 'زیست‌شناسان جانداران را در <strong>۵ سلسله</strong> (باکتری‌ها، آغازیان، قارچ‌ها، گیاهان و جانوران) قرار می‌دهند. در روش ابداعی <strong>کارل لینه</strong>، نام علمی هر جاندار از دو بخش تشکیل شده است: <strong>نام جنس + نام گونه</strong>.'
+                    },
+                    {
+                        tag: 'میکروارگانیسم‌ها',
+                        title: 'مقایسه باکتری‌ها، آغازیان، قارچ‌ها و ویروس‌ها',
+                        table: {
+                            headers: ['گروه', 'ویژگی‌های مهم'],
+                            rows: [
+                                ['<strong>باکتری‌ها</strong>', 'پروکاریوت (پیش‌هسته‌ای)، تک‌یاخته‌ای، دارای دیواره یاخته‌ای، اغلب مفید و برخی بیماری‌زا.'],
+                                ['<strong>آغازیان</strong>', 'یوکاریوت؛ مانند جلبک‌ها که تولیدکننده اکسیژن و منبع آگار هستند.'],
+                                ['<strong>قارچ‌ها</strong>', 'دارای نمونه‌های تک‌یاخته‌ای (مخمر) و پریاخته‌ای (کپک و قارچ خوراکی).'],
+                                ['<strong>ویروس‌ها</strong>', 'فاقد ساختار یاخته‌ای؛ مرز بین زنده و غیرزنده؛ تنها درون یاخته زنده میزبان تکثیر می‌شوند (مانند آنفلوآنزا و ایدز).']
+                            ]
+                        }
+                    }
+                ],
+                quizzes: [
+                    { q: 'تفاوت اصلی یاخته‌های پروکاریوت و یوکاریوت چیست؟', a: 'در یاخته‌های پروکاریوت (مثل باکتری‌ها) هسته واقعی و غشادار وجود ندارد، اما در یوکاریوت‌ها ماده وراثتی درون هسته غشادار قرار دارد.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۱۲: زیست‌شناسی ---------------------- */
+            {
+                id: 'ch12', number: '۱۲', icon: '🌿', domain: 'biology',
+                shortTitle: 'دنیای گیاهان',
+                title: 'فصل ۱۲: دنیای گیاهان',
+                subtitle: 'بافت آوندی، شیره خام و پرورده، تارکشنده، تعرق، خزه‌ها، سرخس‌ها، بازدانگان و نهاندانگان',
+                intro: 'گیاهان موتور تولید اکسیژن و غذای سیاره زمین هستند. در این فصل با ساختار داخلی آوندها و دسته‌بندی کامل گیاهان از خزه‌ها تا گیاهان گل‌دار آشنا می‌شویم.',
+                objectives: ['تفکیک وظایف آوند چوبی و آبکشی', 'شناخت نقش تارکشنده و تعرق', 'طبقه‌بندی گیاهان به بی‌آوند، آونددار بی‌دانه، بازدانه و نهاندانه'],
+                sections: [
+                    {
+                        tag: 'جابه‌جایی مواد در گیاه',
+                        title: 'آوندهای چوبی و آبکشی، تارکشنده و تعرق',
+                        bullets: [
+                            '<strong>آوند چوبی:</strong> شیره خام (آب و مواد معدنی) را از ریشه به سمت برگ‌ها می‌برد.',
+                            '<strong>آوند آبکشی:</strong> شیره پرورده (مواد غذایی ساخته‌شده در فتوسنتز) را به تمام بخش‌های گیاه منتقل می‌کند.',
+                            '<strong>تارکشنده:</strong> یاخته طویل در ریشه با دیواره نازک برای جذب بیشتر آب و املاح.',
+                            '<strong>تعرق:</strong> خروج بخار آب از طریق روزنه‌های برگ که به خنک شدن گیاه و مکش آب از ریشه کمک می‌کند.'
+                        ]
+                    },
+                    {
+                        tag: 'گروه‌های گیاهی',
+                        title: 'طبقه‌بندی گیاهان',
+                        bullets: [
+                            '<strong>گیاهان بدون آوند:</strong> مانند <strong>خزه‌ها</strong> (کوچک، بدون ریشه/ساقه/برگ واقعی).',
+                            '<strong>گیاهان آونددار بی‌دانه:</strong> مانند <strong>سرخس‌ها</strong> (تولیدمثل با هاگ).',
+                            '<strong>بازدانگان:</strong> مانند کاج و سرو (دارای مخروط و برگ‌های سوزنی).',
+                            '<strong>نهاندانگان:</strong> گیاهان گل‌دار و میوه‌دار که به دو گروه <strong>تک‌لپه</strong> (ذرت و گندم) و <strong>دولپه</strong> (لوبیا و سیب) تقسیم می‌شوند.'
+                        ]
+                    }
+                ],
+                quizzes: [
+                    { q: 'تفاوت اصلی خزه و سرخس در چیست؟', a: 'خزه فاقد بافت آوندی و ریشه واقعی است، اما سرخس دارای آوند، ریشه، ساقه و برگ است.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۱۳: زیست‌شناسی ---------------------- */
+            {
+                id: 'ch13', number: '۱۳', icon: '🦋', domain: 'biology',
+                shortTitle: 'جانوران بی‌مهره',
+                title: 'فصل ۱۳: جانوران بی‌مهره',
+                subtitle: 'اسفنج‌ها، کیسه‌تنان، کرم‌ها، نرم‌تنان، خارپوستان و چهار گروه بزرگ بندپایان',
+                intro: 'بیش از ۹۵ درصد تمام جانوران کره زمین بی‌مهره هستند! در این فصل با شاخه‌های اصلی این جانوران شگفت‌انگیز آشنا می‌شویم.',
+                objectives: ['آشنایی با شاخه‌های اصلی بی‌مهره‌ها', 'تفکیک سه گروه کرم‌ها', 'مقایسه حشرات، عنکبوتیان، سخت‌پوستان و صدپایان'],
+                sections: [
+                    {
+                        tag: 'شاخه‌های اصلی بی‌مهره‌ها',
+                        title: 'از اسفنج‌ها تا خارپوستان',
+                        bullets: [
+                            '<strong>اسفنج‌ها:</strong> ساده‌ترین جانوران آبزی با بدن سوراخ‌دار.',
+                            '<strong>کیسه‌تنان:</strong> مانند عروس دریایی و شقایق دریایی که دارای بازوهای گزنده هستند.',
+                            '<strong>کرم‌ها:</strong> شامل سه گروه <strong>پهن</strong> (کدو)، <strong>لوله‌ای</strong> (آسکاریس) و <strong>حلقوی</strong> (کرم خاکی، مفید برای هوادهی خاک).',
+                            '<strong>نرم‌تنان:</strong> بدن نرم و اغلب دارای صدف (مثل حلزون و هشت‌پا).',
+                            '<strong>خارپوستان:</strong> دارای پوست خاردار و حرکت با لوله‌های پا (مثل ستاره دریایی و توتیای دریایی).'
+                        ]
+                    },
+                    {
+                        tag: 'پرتعدادترین جانوران',
+                        title: 'گروه‌های چهارگانه بندپایان',
+                        table: {
+                            headers: ['گروه بندپا', 'تعداد پا', 'مثال'],
+                            rows: [
+                                ['حشرات', '۳ جفت (۶ پا)', 'زنبور، پروانه، مورچه'],
+                                ['عنکبوتیان', '۴ جفت (۸ پا)', 'عنکبوت، عقرب، کنه'],
+                                ['سخت‌پوستان', '۵ جفت یا بیشتر', 'میگو، خرچنگ'],
+                                ['صدپایان / هزارپایان', 'بسیار زیاد', 'صدپا']
+                            ]
+                        }
+                    }
+                ],
+                quizzes: [
+                    { q: 'چرا کرم خاکی برای خاک کشاورزی مفید است؟', a: 'زیرا با حفر تونل در خاک باعث نفوذ هوا و آب به ریشه گیاهان می‌شود.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۱۴: زیست‌شناسی ---------------------- */
+            {
+                id: 'ch14', number: '۱۴', icon: '🦁', domain: 'biology',
+                shortTitle: 'جانوران مهره‌دار',
+                title: 'فصل ۱۴: جانوران مهره‌دار',
+                subtitle: 'ویژگی‌های کلی و بررسی پنج رده: ماهی‌ها، دوزیستان، خزندگان، پرندگان و پستانداران',
+                intro: 'مهره‌داران جانورانی هستند که اسکلت داخلی استخوانی یا غضروفی و ستون مهره دارند. در این فصل با ویژگی‌های منحصربه‌فرد هر پنج رده آشنا می‌شویم.',
+                objectives: ['درک ویژگی‌های مشترک مهره‌داران', 'مقایسه خونسرد و خونگرم بودن', 'شناخت سازگاری‌های هر یک از پنج رده'],
+                sections: [
+                    {
+                        tag: 'مقایسه جامع',
+                        title: 'پنج رده بزرگ جانوران مهره‌دار',
+                        table: {
+                            headers: ['رده', 'دمای بدن', 'تنفس', 'ویژگی کلیدی'],
+                            rows: [
+                                ['<strong>ماهی‌ها</strong>', 'خونسرد', 'آبششی', 'دارای باله، فلس و خط جانبی برای درک جریان آب.'],
+                                ['<strong>دوزیستان</strong>', 'خونسرد', 'آبشش (نوزاد) / شش و پوست (بالغ)', 'پوست مرطوب؛ مانند قورباغه و سمندر.'],
+                                ['<strong>خزندگان</strong>', 'خونسرد', 'ششی', 'پوست خشک و پوشیده از فلس یا صفحه شاخی؛ مانند مار و لاک‌پشت.'],
+                                ['<strong>پرندگان</strong>', 'خونگرم', 'ششی با کیسه‌های هوایی', 'استخوان‌های سبک و توخالی، بدن پوشیده از پر.'],
+                                ['<strong>پستانداران</strong>', 'خونگرم', 'ششی', 'بدن پوشیده از مو، تغذیه نوزاد با شیر مادر؛ شامل جفت‌دار، کیسه‌دار و تخم‌گذار.']
+                            ]
+                        }
+                    }
+                ],
+                quizzes: [
+                    { q: 'چرا خفاش و نهنگ با وجود زندگی در هوا و آب جزو پستانداران هستند؟', a: 'زیرا هر دو خونگرم هستند، تنفس ششی دارند، نوزاد خود را با شیر تغذیه می‌کنند و بدنشان دارای مو است.' }
+                ]
+            },
+
+            /* ---------------------- فصل ۱۵: زیست‌شناسی ---------------------- */
+            {
+                id: 'ch15', number: '۱۵', icon: '🌍', domain: 'biology',
+                shortTitle: 'با هم زیستن',
+                title: 'فصل ۱۵: با هم زیستن',
+                subtitle: 'بوم‌سازگان، زنجیره و شبکه غذایی، روابط همزیستی، رقابت و حفظ تنوع زیستی',
+                intro: 'هیچ جانداری در طبیعت تنها زندگی نمی‌کند. در فصل پایانی کتاب علوم نهم، تعاملات شگفت‌انگیز بین جانداران و محیط زندگی آن‌ها را بررسی می‌کنیم.',
+                objectives: ['درک عوامل زنده و غیرزنده بوم‌سازگان', 'تشخیص نقش تولیدکننده، مصرف‌کننده و تجزیه‌کننده', 'مقایسه هم‌یاری، هم‌سفرگی و انگلی'],
+                sections: [
+                    {
+                        tag: 'اکوسیستم و غذا',
+                        title: 'بوم‌سازگان، زنجیره و شبکه غذایی',
+                        bullets: [
+                            '<strong>بوم‌سازگان (اکوسیستم):</strong> مجموعه‌ای از عوامل <strong>زنده</strong> (جانداران) و <strong>غیرزنده</strong> (آب، خاک، نور، دما) در یک محیط مشخص.',
+                            '<strong>تولیدکننده‌ها:</strong> گیاهان و جلبک‌ها که با فتوسنتز غذا می‌سازند.',
+                            '<strong>مصرف‌کننده‌ها:</strong> جانورانی که از تولیدکننده‌ها یا جانوران دیگر تغذیه می‌کنند.',
+                            '<strong>تجزیه‌کننده‌ها:</strong> باکتری‌ها و قارچ‌ها که بقایای مرده را به مواد معدنی قابل استفاده در خاک برمی‌گردانند.'
+                        ]
+                    },
+                    {
+                        tag: 'تعاملات زیستی',
+                        title: 'انواع روابط همزیستی بین جانداران',
+                        table: {
+                            headers: ['نوع رابطه', 'اثر بر دو جاندار', 'مثال'],
+                            rows: [
+                                ['<strong>هم‌یاری</strong>', 'هر دو سود می‌برند (+ / +)', 'قارچ و جلبک در گلسنگ / باکتری‌های روده انسان'],
+                                ['<strong>هم‌سفرگی</strong>', 'یکی سود می‌برد، دیگری بی‌اثر (+ / 0)', 'ماهی مرکب یا چسبک و کوسه'],
+                                ['<strong>انگلی</strong>', 'یکی سود می‌برد، دیگری زیان (+ / -)', 'کرم کدو در روده / شته روی گیاهان']
+                            ]
+                        }
+                    }
+                ],
+                quizzes: [
+                    { q: 'اگر تجزیه‌کننده‌ها از یک بوم‌سازگان حذف شوند چه اتفاقی می‌افتد؟', a: 'بقایای جانداران مرده تجزیه نمی‌شود، زمین پر از زباله زیستی می‌شود و مواد معدنی لازم برای رشد گیاهان به خاک برنمی‌گردد.' }
+                ]
+            }
+        ];
+
+        let currentTabId = 'home';
+
+        /* =====================================================================
+           رندر کردن منوهای ناوبری دسکتاپ، موبایل و نوار افقی
+           ===================================================================== */
+        function renderNavMenus() {
+            const desktopNav = document.getElementById('desktopNavList');
+            const mobileNav = document.getElementById('mobileNavList');
+            const strip = document.getElementById('mobileHorizontalStrip');
+
+            const listHtml = chaptersData.map(ch => {
+                const theme = domainThemes[ch.domain];
+                const isActive = ch.id === currentTabId;
+                const activeClasses = isActive
+                    ? theme.activeNav
+                    : 'text-slate-700 hover:bg-slate-100';
+
+                return `
+                    <button
+                        onclick="switchTab('${ch.id}')"
+                        class="w-full text-right px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 transition-all text-xs sm:text-sm ${activeClasses}"
+                    >
+                        <span class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-base shrink-0">${ch.icon}</span>
+                            <span class="truncate font-semibold">${ch.isHome ? 'صفحه نخست' : `فصل ${ch.number}: ${ch.shortTitle}`}</span>
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            desktopNav.innerHTML = listHtml;
+            mobileNav.innerHTML = listHtml;
+
+            strip.innerHTML = chaptersData.map(ch => {
+                const theme = domainThemes[ch.domain];
+                const isActive = ch.id === currentTabId;
+                return `
+                    <button
+                        onclick="switchTab('${ch.id}')"
+                        class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${isActive ? theme.activeNav : 'bg-slate-100 text-slate-700 border border-slate-200'}"
+                    >
+                        <span>${ch.icon}</span>
+                        <span>${ch.isHome ? 'خانه' : `فصل ${ch.number}`}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           رندر کردن صفحه نخست با کارت‌های رنگی و زنده
+           ===================================================================== */
+        function renderHomeView() {
+            const chapterCards = chaptersData.filter(c => !c.isHome).map(c => {
+                const theme = domainThemes[c.domain];
+                return `
+                    <button
+                        onclick="switchTab('${c.id}')"
+                        class="group text-right p-5 rounded-2xl bg-white border border-slate-200 hover:border-transparent hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between min-h-[140px] relative overflow-hidden"
+                    >
+                        <div class="absolute top-0 right-0 left-0 h-1 ${theme.accentBar} opacity-70 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="flex items-center justify-between w-full mb-3">
+                            <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${theme.iconBg} group-hover:scale-110 transition-transform">
+                                ${c.icon}
+                            </span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${theme.badge}">
+                                فصل ${c.number} • ${theme.label}
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-sm sm:text-base text-obsidian leading-snug mb-1">${c.shortTitle}</h3>
+                            <p class="text-[11px] text-slate-500 flex items-center gap-1">
+                                <span>مطالعه درسنامه و خودآزمایی</span>
+                                <span class="group-hover:-translate-x-1 transition-transform">←</span>
+                            </p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <div class="space-y-8">
+                    <!-- Hero رنگی و جذاب -->
+                    <div class="rounded-3xl bg-gradient-to-br from-obsidian via-indigo-950 to-slate-900 text-white p-7 sm:p-11 shadow-xl relative overflow-hidden">
+                        <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl"></div>
+                        <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-amber-500/20 blur-3xl"></div>
+                        <div class="relative z-10 max-w-3xl">
+                            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/15 px-3.5 py-1.5 rounded-full text-xs text-indigo-200 mb-5">
+                                <span>✨</span>
+                                <span>درسنامه کامل، تشریحی و تعاملی پایه نهم</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
+                                آموزش جامع و رنگارنگ<br>
+                                <span class="bg-gradient-to-l from-amber-300 via-yellow-200 to-indigo-200 bg-clip-text text-transparent">علوم تجربی پایه نهم</span>
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-7">
+                                همراه با درسنامه‌های مفصل چندبخشی برای تمام ۱۵ فصل، جداول مقایسه‌ای، فرمول‌ها و مثال‌های حل‌شده عددی و کارت‌های خودآزمایی امتحانی.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 mb-7">
+                                <button onclick="switchTab('ch1')" class="px-6 py-3 rounded-xl bg-gradient-to-l from-amber-400 to-orange-500 text-obsidian font-black text-sm hover:opacity-95 shadow-lg shadow-amber-500/25 transition-all flex items-center gap-2">
+                                    <span>شروع مطالعه از فصل ۱</span>
+                                    <span>←</span>
+                                </button>
+                                <button onclick="switchTab('ch4')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all">
+                                    پرش به فیزیک (حرکت)
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-white/15 text-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center">👨‍🏫</div>
+                                    <div>
+                                        <div class="text-[11px] text-slate-400">دبیر مربوطه</div>
+                                        <div class="font-bold">استاد احمدرضا دهقان</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center">💻</div>
+                                    <div>
+                                        <div class="text-[11px] text-slate-400">تهیه‌کننده وب‌سایت</div>
+                                        <div class="font-bold">امیررضا نصیریان</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- گرید رنگی ۱۵ فصل -->
+                    <div>
+                        <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-black text-obsidian">انتخاب فصل و شروع یادگیری</h2>
+                                <p class="text-xs text-slate-500 mt-1">هر شاخه علمی دارای رنگ اختصاصی برای یادگیری بهتر و تفکیک ذهنی است.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                            ${chapterCards}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           رندر کردن یک فصل کامل همراه با درسنامه، مثال‌ها، خودآزمایی و صفحه بعد/قبل
+           ===================================================================== */
+        function renderChapterView(chapter) {
+            const theme = domainThemes[chapter.domain];
+            const currentIndex = chaptersData.findIndex(c => c.id === chapter.id);
+            const prevChapter = currentIndex > 0 ? chaptersData[currentIndex - 1] : null;
+            const nextChapter = currentIndex < chaptersData.length - 1 ? chaptersData[currentIndex + 1] : null;
+            const progressPercent = Math.round((currentIndex / (chaptersData.length - 1)) * 100);
+
+            const objectivesHtml = chapter.objectives
+                ? `<div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                    <div class="flex items-center gap-2 font-extrabold text-sm text-obsidian mb-3">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center ${theme.iconBg}">🎯</span>
+                        <span>اهداف و آنچه در این فصل می‌آموزیم</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${chapter.objectives.map(obj => `
+                            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                <span class="text-emerald-600 font-bold">✓</span>
+                                <span>${obj}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                   </div>`
+                : '';
+
+            const sectionsHtml = chapter.sections.map(sec => {
+                const formulaHtml = sec.formula
+                    ? `<div class="my-4 p-4 rounded-xl bg-slate-900 text-amber-300 text-center text-sm sm:text-lg font-bold tracking-wider shadow-inner formula">${sec.formula}</div>`
+                    : '';
+
+                const bulletsHtml = sec.bullets
+                    ? `<ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-700">
+                        ${sec.bullets.map(b => `
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-2 h-2 rounded-full mt-2 shrink-0 ${theme.accentBar}"></span>
+                                <span>${b}</span>
+                            </li>
+                        `).join('')}
+                       </ul>`
+                    : '';
+
+                const tableHtml = sec.table
+                    ? `<div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-right text-xs sm:text-sm border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-obsidian border-b border-slate-200">
+                                    ${sec.table.headers.map(h => `<th class="p-3 font-extrabold whitespace-nowrap">${h}</th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                ${sec.table.rows.map(row => `
+                                    <tr class="hover:bg-slate-50">
+                                        ${row.map(cell => `<td class="p-3 leading-relaxed">${cell}</td>`).join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                       </div>`
+                    : '';
+
+                const goldenTipHtml = sec.goldenTip
+                    ? `<div class="mt-5 p-4 rounded-xl border ${theme.accentBg} flex items-start gap-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                        <span class="text-xl shrink-0">💡</span>
+                        <div><strong class="${theme.accentText}">نکته طلایی امتحانی:</strong> ${sec.goldenTip}</div>
+                       </div>`
+                    : '';
+
+                const examplesHtml = sec.examples
+                    ? `<div class="mt-4 space-y-3">
+                        ${sec.examples.map(ex => `
+                            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                                <div class="font-bold text-sm text-amber-900 mb-1.5">📝 ${ex.title}</div>
+                                <p class="text-xs sm:text-sm text-slate-800 mb-2 leading-relaxed">${ex.problem}</p>
+                                <div class="p-3 rounded-lg bg-white border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                    <strong class="text-emerald-700">حل:</strong> ${ex.solution}
+                                </div>
+                            </div>
+                        `).join('')}
+                       </div>`
+                    : '';
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow print-break-inside-avoid">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold px-3 py-1 rounded-full border ${theme.badge}">${sec.tag}</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-obsidian mb-3 leading-snug">${sec.title}</h3>
+                        ${sec.content ? `<p class="text-sm leading-loose text-slate-700">${sec.content}</p>` : ''}
+                        ${formulaHtml}
+                        ${bulletsHtml}
+                        ${tableHtml}
+                        ${examplesHtml}
+                        ${goldenTipHtml}
+                    </article>
+                `;
+            }).join('');
+
+            const quizzesHtml = chapter.quizzes && chapter.quizzes.length > 0
+                ? `<div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm print-break-inside-avoid">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <span class="w-9 h-9 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center text-lg">❓</span>
+                        <div>
+                            <h3 class="text-lg font-extrabold text-obsidian">خودآزمایی و سؤالات امتحانی</h3>
+                            <p class="text-xs text-slate-500">برای مشاهده پاسخ تشریحی روی هر سؤال کلیک کنید.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        ${chapter.quizzes.map((qz, idx) => `
+                            <div class="quiz-item rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                                <button
+                                    onclick="this.parentElement.classList.toggle('open')"
+                                    class="w-full text-right px-4 py-3.5 flex items-center justify-between gap-3 font-bold text-xs sm:text-sm text-obsidian hover:bg-slate-100 transition-colors"
+                                >
+                                    <span>${idx + 1}. ${qz.q}</span>
+                                    <svg class="quiz-chevron w-4 h-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                    </svg>
+                                </button>
+                                <div class="quiz-answer px-4 text-xs sm:text-sm text-emerald-900 bg-emerald-50 border-t border-emerald-100 leading-relaxed">
+                                    <strong>پاسخ:</strong> ${qz.a}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                   </div>`
+                : '';
+
+            return `
+                <div class="space-y-6">
+                    <!-- نوار پیشرفت مطالعه و نشانگر فصل -->
+                    <div class="bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <button onclick="switchTab('home')" class="hover:text-obsidian font-semibold">صفحه نخست</button>
+                            <span>/</span>
+                            <span class="font-bold text-obsidian">فصل ${chapter.number} از ۱۵</span>
+                        </div>
+                        <div class="flex items-center gap-3 flex-1 sm:max-w-xs">
+                            <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full ${theme.accentBar} rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-600">${progressPercent}٪</span>
+                        </div>
+                    </div>
+
+                    <!-- هدر رنگی فصل -->
+                    <div class="rounded-3xl bg-gradient-to-br ${theme.heroGrad} text-white p-7 sm:p-9 shadow-lg relative overflow-hidden">
+                        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-5">
+                            <div class="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center text-3xl shrink-0">
+                                ${chapter.icon}
+                            </div>
+                            <div>
+                                <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 mb-2">
+                                    ${theme.label} • فصل ${chapter.number}
+                                </span>
+                                <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">${chapter.title}</h2>
+                                <p class="text-xs sm:text-sm text-white/85 leading-relaxed">${chapter.intro || chapter.subtitle}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${objectivesHtml}
+                    <div class="space-y-5">${sectionsHtml}</div>
+                    ${quizzesHtml}
+
+                    <!-- دکمه‌های بزرگ و برجسته «فصل قبل» و «فصل بعد» -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 no-print">
+                        ${prevChapter ? `
+                            <button
+                                onclick="switchTab('${prevChapter.id}')"
+                                class="group p-5 rounded-2xl bg-white border-2 border-slate-200 hover:border-obsidian hover:bg-slate-50 transition-all text-right flex items-center gap-4 shadow-sm"
+                            >
+                                <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-obsidian group-hover:text-white flex items-center justify-center text-lg font-bold transition-colors">
+                                    →
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-bold text-slate-400">فصل قبل</div>
+                                    <div class="text-sm sm:text-base font-extrabold text-obsidian truncate">${prevChapter.isHome ? 'صفحه نخست' : `فصل ${prevChapter.number}: ${prevChapter.shortTitle}`}</div>
+                                </div>
+                            </button>
+                        ` : '<div></div>'}
+
+                        ${nextChapter ? `
+                            <button
+                                onclick="switchTab('${nextChapter.id}')"
+                                class="group p-5 rounded-2xl bg-gradient-to-l ${theme.btnGrad} text-white hover:opacity-95 transition-all text-left flex items-center justify-end gap-4 shadow-lg"
+                            >
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-bold text-white/80">فصل بعد</div>
+                                    <div class="text-sm sm:text-base font-extrabold truncate">فصل ${nextChapter.number}: ${nextChapter.shortTitle}</div>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-lg font-bold group-hover:-translate-x-1 transition-transform">
+                                    ←
+                                </div>
+                            </button>
+                        ` : `
+                            <button
+                                onclick="switchTab('home')"
+                                class="group p-5 rounded-2xl bg-gradient-to-l from-obsidian to-indigo-700 text-white hover:opacity-95 transition-all text-left flex items-center justify-end gap-4 shadow-lg"
+                            >
+                                <div>
+                                    <div class="text-[11px] font-bold text-white/80">پایان کتاب!</div>
+                                    <div class="text-sm sm:text-base font-extrabold">بازگشت به صفحه نخست</div>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-lg font-bold">🏠</div>
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           تغییر تب
+           ===================================================================== */
+        function switchTab(tabId) {
+            currentTabId = tabId;
+            clearSearch(false);
+
+            const contentArea = document.getElementById('contentArea');
+            document.getElementById('searchResultsSection').classList.add('hidden');
+            contentArea.classList.remove('hidden');
+
+            contentArea.classList.remove('tab-panel-active');
+            void contentArea.offsetWidth;
+            contentArea.classList.add('tab-panel-active');
+
+            const chapter = chaptersData.find(c => c.id === tabId) || chaptersData[0];
+            contentArea.innerHTML = chapter.isHome ? renderHomeView() : renderChapterView(chapter);
+
+            renderNavMenus();
+            closeMobileDrawer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =====================================================================
+           جستجوی زنده در تمام ۱۵ فصل
+           ===================================================================== */
+        function handleSearch(rawQuery) {
+            const query = rawQuery.trim();
+            const dIn = document.getElementById('searchInputDesktop');
+            const mIn = document.getElementById('searchInputMobile');
+            const dBtn = document.getElementById('clearSearchBtnDesktop');
+            const mBtn = document.getElementById('clearSearchBtnMobile');
+
+            if (dIn.value !== rawQuery) dIn.value = rawQuery;
+            if (mIn.value !== rawQuery) mIn.value = rawQuery;
+            dBtn.classList.toggle('hidden', !query);
+            mBtn.classList.toggle('hidden', !query);
+
+            const contentArea = document.getElementById('contentArea');
+            const searchSection = document.getElementById('searchResultsSection');
+            const resultsContainer = document.getElementById('searchResultsContainer');
+
+            if (!query) {
+                searchSection.classList.add('hidden');
+                contentArea.classList.remove('hidden');
+                return;
+            }
+
+            contentArea.classList.add('hidden');
+            searchSection.classList.remove('hidden');
+            document.getElementById('searchQueryDisplay').textContent = query;
+
+            const qLower = query.toLowerCase();
+            const matches = [];
+
+            chaptersData.forEach(ch => {
+                if (ch.isHome) return;
+                ch.sections.forEach(sec => {
+                    const text = [
+                        ch.title, sec.tag, sec.title, sec.content || '', sec.formula || '', sec.goldenTip || '',
+                        ...(sec.bullets || []),
+                        ...(sec.table ? sec.table.rows.flat() : [])
+                    ].join(' ').replace(/<[^>]*>/g, '');
+
+                    if (text.toLowerCase().includes(qLower)) {
+                        matches.push({ chapter: ch, sec });
+                    }
+                });
+            });
+
+            if (matches.length === 0) {
+                resultsContainer.innerHTML = `<div class="p-10 text-center bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">موردی برای جستجوی شما یافت نشد. کلمه دیگری (مثلاً: نیوتون، اوزون، توریچلی، هموگلوبین یا خزه) را امتحان کنید.</div>`;
+                return;
+            }
+
+            resultsContainer.innerHTML = matches.map(({ chapter, sec }) => {
+                const theme = domainThemes[chapter.domain];
+                return `
+                    <div class="p-5 bg-white rounded-2xl border border-slate-200 hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${theme.badge}">${chapter.shortTitle}</span>
+                                <span class="text-[11px] text-slate-400">${sec.tag}</span>
+                            </div>
+                            <h4 class="font-bold text-base text-obsidian">${sec.title}</h4>
+                        </div>
+                        <button onclick="switchTab('${chapter.id}')" class="shrink-0 px-4 py-2 rounded-xl bg-gradient-to-l ${theme.btnGrad} text-white text-xs font-bold shadow-sm hover:opacity-90">
+                            مشاهده فصل
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearSearch(restore = true) {
+            document.getElementById('searchInputDesktop').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            document.getElementById('clearSearchBtnDesktop').classList.add('hidden');
+            document.getElementById('clearSearchBtnMobile').classList.add('hidden');
+            if (restore) {
+                document.getElementById('searchResultsSection').classList.add('hidden');
+                document.getElementById('contentArea').classList.remove('hidden');
+            }
+        }
+
+        function toggleMobileDrawer() { document.getElementById('mobileDrawer').classList.toggle('hidden'); }
+        function closeMobileDrawer() { document.getElementById('mobileDrawer').classList.add('hidden'); }
+        function toggleMobileSearch() {
+            const el = document.getElementById('mobileSearchContainer');
+            el.classList.toggle('hidden');
+            if (!el.classList.contains('hidden')) document.getElementById('searchInputMobile').focus();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            switchTab('home');
+        });
+    </script>
+</body>
+</html>
